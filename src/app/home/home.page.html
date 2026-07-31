@@ -1,0 +1,183 @@
+<ion-content [fullscreen]="true">
+  <div class="site-shell" [class.menu-is-open]="menuOpen">
+    <header class="site-header">
+      <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="The ROF Network home">
+        <span class="brand-mark">R<span>•</span>F</span>
+        <span class="brand-name">The ROF<br>Network</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a routerLink="/" [class.active]="page === 'home'">Home</a>
+        <a routerLink="/portfolio" [class.active]="page === 'portfolio'">Current portfolio</a>
+        <a routerLink="/services" [class.active]="page === 'services'">Services</a>
+        <a routerLink="/growth-system" [class.active]="page === 'growth'">The growth system</a>
+      </nav>
+
+      <a class="header-cta" href="mailto:theroinetwork@gmail.com">Start a project <span>↗</span></a>
+      <button class="menu-button" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <div class="mobile-menu" [class.open]="menuOpen">
+      <nav>
+        <a routerLink="/" (click)="closeMenu()"><span>01</span>Home</a>
+        <a routerLink="/portfolio" (click)="closeMenu()"><span>02</span>Current portfolio</a>
+        <a routerLink="/services" (click)="closeMenu()"><span>03</span>Services</a>
+        <a routerLink="/growth-system" (click)="closeMenu()"><span>04</span>The growth system</a>
+      </nav>
+      <a href="mailto:theroinetwork@gmail.com">theroinetwork&#64;gmail.com ↗</a>
+    </div>
+
+    <main>
+      @if (page === 'home') {
+        <section class="hero home-hero">
+          <div class="eyebrow"><span class="status-dot"></span> Independent creative network · Johannesburg</div>
+          <h1>Ideas that<br><span>move</span> people.<br>Brands that move <em>forward.</em></h1>
+          <div class="hero-bottom">
+            <p>The ROF Network is a strategy and creative direction practice turning cultural insight into brand momentum.</p>
+            <a class="circle-link" routerLink="/portfolio" aria-label="Explore our portfolio"><span>Explore work</span><b>↘</b></a>
+          </div>
+          <div class="hero-index">ROF / 001</div>
+        </section>
+
+        <section class="manifesto section-pad">
+          <div class="section-label">What we do <span>01</span></div>
+          <div class="manifesto-copy">
+            <h2>We connect the <i>thinking</i><br>to the <i>making.</i></h2>
+            <div>
+              <p>Most brands do not need more content. They need a clearer point of view—and a system that can carry it into the world.</p>
+              <a class="text-link" routerLink="/services">How we can work together <span>↗</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="selected-work section-pad">
+          <div class="section-label light">Selected work <span>02 / 04</span></div>
+          <div class="work-intro">
+            <h2>Current<br>portfolio</h2>
+            <p>Strategy, direction and production across luxury, culture, fashion and FMCG.</p>
+          </div>
+          <div class="featured-grid">
+            @for (project of projects.slice(0, 4); track project.client; let i = $index) {
+              <article class="project-card" [class]="'project-card ' + project.className">
+                <div class="project-art"><span class="art-word">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span><span class="art-spark">✦</span></div>
+                <div class="project-meta"><div><span>{{ project.client }}</span><h3>{{ project.title }}</h3></div><span>{{ project.year }}</span></div>
+              </article>
+            }
+          </div>
+          <a class="wide-link" routerLink="/portfolio"><span>View the complete portfolio</span><b>↗</b></a>
+        </section>
+
+        <section class="system-teaser section-pad">
+          <div class="section-label">Our approach <span>03</span></div>
+          <div class="system-title">
+            <div class="orbit"><span>R</span><span>O</span><span>F</span></div>
+            <h2>A system for<br><i>creative growth.</i></h2>
+          </div>
+          <div class="system-summary">
+            <p>Five connected moves. One clear line from understanding the problem to measuring the impact.</p>
+            <a class="text-link" routerLink="/growth-system">Explore the ROF system <span>↗</span></a>
+          </div>
+        </section>
+      }
+
+      @if (page === 'portfolio') {
+        <section class="page-hero portfolio-hero">
+          <div class="eyebrow"><span class="status-dot"></span> Current portfolio · 2024—2026</div>
+          <h1>Selected work,<br><i>clearly directed.</i></h1>
+          <p>A living selection of brand strategy, creative direction, campaign production and cultural work.</p>
+        </section>
+        <section class="portfolio-list section-pad">
+          <div class="filters" aria-label="Filter projects">
+            @for (filter of ['All work', 'Brand', 'Campaigns', 'Culture']; track filter) {
+              <button type="button" (click)="setFilter(filter)" [class.active]="selectedFilter === filter">{{ filter }}</button>
+            }
+          </div>
+          <div class="portfolio-grid">
+            @for (project of visibleProjects(); track project.client; let i = $index) {
+              <article class="portfolio-item" [class]="'portfolio-item ' + project.className">
+                <div class="project-art"><span class="art-word">{{ project.client }}</span><span class="art-spark">✦</span></div>
+                <div class="portfolio-meta"><span>{{ project.type }} · {{ project.year }}</span><h2>{{ project.client }}</h2><p>{{ project.title }}</p></div>
+              </article>
+            } @empty {
+              <p>No projects in this view.</p>
+            }
+          </div>
+        </section>
+      }
+
+      @if (page === 'services') {
+        <section class="page-hero services-hero">
+          <div class="eyebrow"><span class="status-dot"></span> Services · Built around the brief</div>
+          <h1>Clarity before<br><i>decoration.</i></h1>
+          <p>We work between strategy and execution, giving ambitious brands the thinking and creative leadership to make a meaningful next move.</p>
+        </section>
+        <section class="services-list section-pad">
+          @for (service of services; track service.no) {
+            <article class="service-row">
+              <span class="service-no">{{ service.no }}</span>
+              <h2>{{ service.title }}</h2>
+              <div class="service-detail">
+                <p>{{ service.copy }}</p>
+                <ul>@for (item of service.deliverables; track item) { <li>{{ item }}</li> }</ul>
+              </div>
+              <span class="service-arrow">↗</span>
+            </article>
+          }
+        </section>
+        <section class="engagement section-pad">
+          <div class="section-label light">Ways to work <span>02</span></div>
+          <div class="engagement-grid">
+            <article><span>01</span><h3>Project</h3><p>A focused brief with a clear beginning, outcome and delivery window.</p></article>
+            <article><span>02</span><h3>Creative partner</h3><p>Ongoing strategic and creative direction embedded alongside your team.</p></article>
+            <article><span>03</span><h3>Network build</h3><p>A hand-picked team assembled around the scale and needs of the work.</p></article>
+          </div>
+        </section>
+      }
+
+      @if (page === 'growth') {
+        <section class="growth-hero">
+          <div class="growth-copy">
+            <div class="eyebrow"><span class="status-dot"></span> The ROF Growth System</div>
+            <h1>From first<br>question to<br><i>forward motion.</i></h1>
+            <p>A practical framework that connects research, strategy, creativity, execution and learning.</p>
+          </div>
+          <div class="growth-wheel" aria-hidden="true">
+            <div class="wheel-ring"><span>READ · ORIENT · FRAME · MAKE · MOVE · </span></div>
+            <div class="wheel-core">R<span>O</span>F</div>
+          </div>
+        </section>
+        <section class="growth-principle section-pad">
+          <div class="section-label">The principle <span>01</span></div>
+          <h2>Research creates understanding. Strategy creates direction. Creativity creates connection. <i>Execution creates impact.</i></h2>
+        </section>
+        <section class="growth-steps section-pad">
+          @for (step of growthSteps; track step.no) {
+            <article class="growth-step">
+              <span>{{ step.no }}</span><h2>{{ step.word }}</h2><h3>{{ step.title }}</h3><p>{{ step.copy }}</p>
+            </article>
+          }
+        </section>
+        <section class="growth-result section-pad">
+          <div class="section-label light">The outcome <span>03</span></div>
+          <h2>Not just better-looking work.<br><i>A clearer business move.</i></h2>
+          <p>The system keeps every decision connected to the original problem—and every creative output accountable to what it needs to change.</p>
+        </section>
+      }
+
+      <section class="contact section-pad">
+        <div class="section-label light">New business <span>{{ page === 'home' ? '04' : 'End' }}</span></div>
+        <p>Have an idea, a challenge,<br>or an ambitious brief?</p>
+        <a href="mailto:theroinetwork@gmail.com">Let's make the<br><i>next clear move.</i> <span>↗</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" routerLink="/"><span class="brand-mark">R<span>•</span>F</span><span class="brand-name">The ROF<br>Network</span></a>
+      <div><span>Based in Johannesburg</span><span>Working everywhere</span></div>
+      <div><a href="mailto:theroinetwork@gmail.com">Email ↗</a><a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      <span>© 2026 The ROF Network</span>
+    </footer>
+  </div>
+</ion-content>
