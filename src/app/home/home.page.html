@@ -1,13 +1,13 @@
 <ion-content [fullscreen]="true">
   <div class="site-shell" [class.menu-is-open]="menuOpen">
     <header class="site-header">
-      <a class="brand" routerLink="/" (click)="closeMenu()" aria-label="The ROF Network home">
+      <a class="brand" routerLink="/" (click)="goHome()" aria-label="The ROF Network home">
         <span class="brand-mark">R<span>•</span>F</span>
         <span class="brand-name">The ROF<br>Network</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
-        <a routerLink="/" [class.active]="page === 'home'">Home</a>
+        <a routerLink="/" (click)="goHome()" [class.active]="page === 'home'">Home</a>
         <a routerLink="/portfolio" [class.active]="page === 'portfolio'">Current portfolio</a>
         <a routerLink="/services" [class.active]="page === 'services'">Services</a>
         <a routerLink="/growth-system" [class.active]="page === 'growth'">The growth system</a>
@@ -21,7 +21,7 @@
 
     <div class="mobile-menu" [class.open]="menuOpen">
       <nav>
-        <a routerLink="/" (click)="closeMenu()"><span>01</span>Home</a>
+        <a routerLink="/" (click)="goHome()"><span>01</span>Home</a>
         <a routerLink="/portfolio" (click)="closeMenu()"><span>02</span>Current portfolio</a>
         <a routerLink="/services" (click)="closeMenu()"><span>03</span>Services</a>
         <a routerLink="/growth-system" (click)="closeMenu()"><span>04</span>The growth system</a>
@@ -32,13 +32,52 @@
     <main>
       @if (page === 'home') {
         <section class="hero home-hero">
-          <div class="eyebrow"><span class="status-dot"></span> Independent creative network · Johannesburg</div>
-          <h1>Ideas that<br><span>move</span> people.<br>Brands that move <em>forward.</em></h1>
+          <div class="eyebrow"><span class="status-dot"></span> Strategy-led marketing + creative agency. //</div>
+          <figure
+            class="hero-visual"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured ROF Network work"
+            (mouseenter)="pauseHeroAutoplay()"
+            (mouseleave)="resumeHeroAutoplay()"
+            (focusin)="pauseHeroAutoplay()"
+            (focusout)="resumeHeroAutoplay()"
+            (touchstart)="onHeroTouchStart($event)"
+            (touchend)="onHeroTouchEnd($event)">
+            <div class="hero-slides">
+              @for (slide of heroSlides; track slide.image; let i = $index) {
+                <img
+                  class="hero-slide"
+                  [class.active]="i === activeHeroSlide"
+                  [src]="slide.image"
+                  [alt]="i === activeHeroSlide ? slide.alt : ''"
+                  [attr.aria-hidden]="i === activeHeroSlide ? null : 'true'"
+                  [attr.fetchpriority]="i === 0 ? 'high' : null"
+                  [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+                  [style.object-position]="slide.position">
+              }
+            </div>
+            <figcaption aria-live="polite">
+              <span>{{ heroSlides[activeHeroSlide].discipline }}</span>
+              <span>{{ heroSlides[activeHeroSlide].location }}</span>
+            </figcaption>
+            <div class="hero-controls" aria-label="Carousel controls">
+              <button type="button" (click)="previousHeroSlide()" aria-label="Previous slide">←</button>
+              <span class="hero-count">0{{ activeHeroSlide + 1 }} / 0{{ heroSlides.length }}</span>
+              <div class="hero-dots" aria-label="Choose slide">
+                @for (slide of heroSlides; track slide.image; let i = $index) {
+                  <button type="button" [class.active]="i === activeHeroSlide" (click)="showHeroSlide(i)" [attr.aria-label]="'Show slide ' + (i + 1)" [attr.aria-current]="i === activeHeroSlide ? 'true' : null"></button>
+                }
+              </div>
+              <button type="button" (click)="nextHeroSlide()" aria-label="Next slide">→</button>
+              <button class="hero-pause" type="button" (click)="toggleHeroAutoplay()" [attr.aria-label]="heroPaused ? 'Play carousel' : 'Pause carousel'">{{ heroPaused ? '▶' : 'Ⅱ' }}</button>
+            </div>
+          </figure>
+          <h1>Ideas that<br>move <span>people.</span><br>Brands that <br class="mobile-break">move <em>forward.</em></h1>
           <div class="hero-bottom">
-            <p>The ROF Network is a strategy and creative direction practice turning cultural insight into brand momentum.</p>
-            <a class="circle-link" routerLink="/portfolio" aria-label="Explore our portfolio"><span>Explore work</span><b>↘</b></a>
+            <p>The ROF Network is a strategy-led creative agency at the intersection of creativity, strategy and data—helping startups and purpose-driven organisations build brands that drive commercial growth and cultural significance.</p>
           </div>
-          <div class="hero-index">ROF / 001</div>
+          <div class="hero-index">JHB · SOUTH AFRICA</div>
         </section>
 
         <section class="manifesto section-pad">
@@ -46,23 +85,57 @@
           <div class="manifesto-copy">
             <h2>We connect the <i>thinking</i><br>to the <i>making.</i></h2>
             <div>
-              <p>Most brands do not need more content. They need a clearer point of view—and a system that can carry it into the world.</p>
+              <p>We build meaningful connections between brands, people and culture—combining strategy, creativity and data intelligence to turn business objectives into work that creates genuine impact.</p>
               <a class="text-link" routerLink="/services">How we can work together <span>↗</span></a>
             </div>
           </div>
+          <p class="manifesto-note">Our role is to bridge strategy and execution, ensuring every creative decision is informed by insight and contributes to a measurable objective.</p>
+          <div class="manifesto-gallery">
+            <figure>
+              <img src="assets/img/GALXBOY_SUNCITY_DAY1-3.webp" alt="Galxboy Sun City campaign setting" loading="lazy">
+              <figcaption>From the world around the brand</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/img/AMANTE COLLECTION_-195.webp" alt="Amante jewellery campaign detail" loading="lazy">
+              <figcaption>To the smallest product detail</figcaption>
+            </figure>
+          </div>
         </section>
 
+        <div class="capabilities-strip" aria-label="Capabilities">
+          <div>Strategy <i>↗</i> Creative direction <i>↗</i> Production <i>↗</i> Growth marketing <i>↗</i> Cultural intelligence <i>↗</i> Strategy <i>↗</i> Creative direction <i>↗</i> Production <i>↗</i> Growth marketing <i>↗</i> Cultural intelligence <i>↗</i></div>
+        </div>
+
         <section class="selected-work section-pad">
-          <div class="section-label light">Selected work <span>02 / 04</span></div>
-          <div class="work-intro">
-            <h2>Current<br>portfolio</h2>
-            <p>Strategy, direction and production across luxury, culture, fashion and FMCG.</p>
+          <div class="newspaper-topline">
+            <span>The ROF Network · Johannesburg</span>
+            <span>Independent creative intelligence</span>
+            <span>Vol. 01 · 2026</span>
           </div>
+          <div class="work-intro">
+            <div>
+              <span class="newspaper-edition">The work issue</span>
+              <h2>Current<br><i>Portfolio</i></h2>
+            </div>
+            <p><b>Selected stories //</b> Strategy, direction and production across luxury, culture, fashion and FMCG.</p>
+          </div>
+          <div class="newspaper-deck"><span>Brand</span><span>Culture</span><span>Production</span><span>Direction</span><span>Growth</span></div>
           <div class="featured-grid">
             @for (project of projects.slice(0, 4); track project.client; let i = $index) {
               <article class="project-card" [class]="'project-card ' + project.className">
-                <div class="project-art"><span class="art-word">{{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span><span class="art-spark">✦</span></div>
-                <div class="project-meta"><div><span>{{ project.client }}</span><h3>{{ project.title }}</h3></div><span>{{ project.year }}</span></div>
+                <div class="project-art">
+                  <img [src]="project.image" [alt]="project.client + ' — ' + project.title" [style.object-position]="project.imagePosition" loading="lazy">
+                  <span class="art-label">Case / {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
+                  <span class="art-client">{{ project.client }}</span>
+                </div>
+                <div class="project-meta">
+                  <div>
+                    <span>{{ project.type }} · {{ project.client }}</span>
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.summary }}</p>
+                  </div>
+                  <div class="story-index"><span>{{ project.year }}</span><b>ROF / 0{{ i + 1 }}</b></div>
+                </div>
               </article>
             }
           </div>
@@ -72,11 +145,11 @@
         <section class="system-teaser section-pad">
           <div class="section-label">Our approach <span>03</span></div>
           <div class="system-title">
-            <div class="orbit"><span>R</span><span>O</span><span>F</span></div>
-            <h2>A system for<br><i>creative growth.</i></h2>
+            <div class="orbit"><span>01</span><span>03</span><span>05</span></div>
+            <h2>Understanding<br>before <i>making.</i></h2>
           </div>
           <div class="system-summary">
-            <p>Five connected moves. One clear line from understanding the problem to measuring the impact.</p>
+            <p>Five connected moves. One clear line from understanding the real problem to measuring the impact of the work.</p>
             <a class="text-link" routerLink="/growth-system">Explore the ROF system <span>↗</span></a>
           </div>
         </section>
@@ -84,21 +157,35 @@
 
       @if (page === 'portfolio') {
         <section class="page-hero portfolio-hero">
-          <div class="eyebrow"><span class="status-dot"></span> Current portfolio · 2024—2026</div>
-          <h1>Selected work,<br><i>clearly directed.</i></h1>
-          <p>A living selection of brand strategy, creative direction, campaign production and cultural work.</p>
+          <img class="page-hero-media" src="assets/img/GALXBOY_SUNCITY_DAY1-7.webp" alt="Sun City campaign photographed by The ROF Network" fetchpriority="high">
+          <div class="portfolio-dateline"><span>The ROF Network · Work Edition</span><span>Johannesburg · 2026</span></div>
+          <div class="eyebrow"><span class="status-dot"></span> Selected client case studies · 2025—2026</div>
+          <h1>Work with a<br><i>reason to exist.</i></h1>
+          <p>Strategy, direction and production for brands moving through luxury, fashion, culture, entertainment and FMCG.</p>
         </section>
         <section class="portfolio-list section-pad">
+          <div class="portfolio-paper-head">
+            <span>Archive / 01—09</span>
+            <h2>The stories<br><i>behind the work.</i></h2>
+            <span>Filed by The ROF Network</span>
+          </div>
           <div class="filters" aria-label="Filter projects">
-            @for (filter of ['All work', 'Brand', 'Campaigns', 'Culture']; track filter) {
+            @for (filter of ['All work', 'Strategy', 'Production', 'Culture']; track filter) {
               <button type="button" (click)="setFilter(filter)" [class.active]="selectedFilter === filter">{{ filter }}</button>
             }
           </div>
           <div class="portfolio-grid">
             @for (project of visibleProjects(); track project.client; let i = $index) {
               <article class="portfolio-item" [class]="'portfolio-item ' + project.className">
-                <div class="project-art"><span class="art-word">{{ project.client }}</span><span class="art-spark">✦</span></div>
-                <div class="portfolio-meta"><span>{{ project.type }} · {{ project.year }}</span><h2>{{ project.client }}</h2><p>{{ project.title }}</p></div>
+                <div class="project-art">
+                  <img [src]="project.image" [alt]="project.client + ' — ' + project.title" [style.object-position]="project.imagePosition" loading="lazy">
+                  <span class="art-label">Project / {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span>
+                  <span class="art-client">{{ project.client }}</span>
+                </div>
+                <div class="portfolio-meta">
+                  <span>{{ project.type }} · {{ project.year }}</span><h2>{{ project.client }}</h2><p>{{ project.title }}</p>
+                  <div class="case-copy"><p>{{ project.summary }}</p><p><b>Impact</b>{{ project.impact }}</p></div>
+                </div>
               </article>
             } @empty {
               <p>No projects in this view.</p>
@@ -109,9 +196,10 @@
 
       @if (page === 'services') {
         <section class="page-hero services-hero">
-          <div class="eyebrow"><span class="status-dot"></span> Services · Built around the brief</div>
-          <h1>Clarity before<br><i>decoration.</i></h1>
-          <p>We work between strategy and execution, giving ambitious brands the thinking and creative leadership to make a meaningful next move.</p>
+          <img class="page-hero-media" src="assets/img/22AMANTE.webp" alt="Jewellery campaign art directed by The ROF Network" fetchpriority="high">
+          <div class="eyebrow"><span class="status-dot"></span> Services · Strategy through delivery</div>
+          <h1>Creative work<br>built to <i>work.</i></h1>
+          <p>We bring research, strategy, creative direction and production into one connected practice—giving ambitious brands a meaningful next move.</p>
         </section>
         <section class="services-list section-pad">
           @for (service of services; track service.no) {
@@ -140,16 +228,18 @@
         <section class="growth-hero">
           <div class="growth-copy">
             <div class="eyebrow"><span class="status-dot"></span> The ROF Growth System</div>
-            <h1>From first<br>question to<br><i>forward motion.</i></h1>
-            <p>A practical framework that connects research, strategy, creativity, execution and learning.</p>
+            <h1>Every project<br>begins with<br><i>understanding.</i></h1>
+            <p>A practical framework connecting research, strategy, creativity, execution and real-world learning.</p>
           </div>
           <div class="growth-wheel" aria-hidden="true">
-            <div class="wheel-ring"><span>READ · ORIENT · FRAME · MAKE · MOVE · </span></div>
+            <img src="assets/img/OMO DAY 1 - STORIES_-4.webp" alt="">
+            <div class="wheel-ring"><span>UNDERSTAND · DEFINE · IMAGINE · BUILD · MEASURE · </span></div>
             <div class="wheel-core">R<span>O</span>F</div>
           </div>
         </section>
         <section class="growth-principle section-pad">
           <div class="section-label">The principle <span>01</span></div>
+          <p>Creativity is not decoration. It is a business tool capable of changing perception, building trust and creating meaningful connections between brands and people.</p>
           <h2>Research creates understanding. Strategy creates direction. Creativity creates connection. <i>Execution creates impact.</i></h2>
         </section>
         <section class="growth-steps section-pad">
@@ -161,12 +251,13 @@
         </section>
         <section class="growth-result section-pad">
           <div class="section-label light">The outcome <span>03</span></div>
-          <h2>Not just better-looking work.<br><i>A clearer business move.</i></h2>
-          <p>The system keeps every decision connected to the original problem—and every creative output accountable to what it needs to change.</p>
+          <h2>Thoughtful.<br>Commercially effective.<br><i>Culturally meaningful.</i></h2>
+          <p>The most valuable creative work does not simply make brands look better—it helps them become more relevant and more valuable to the people they serve.</p>
         </section>
       }
 
       <section class="contact section-pad">
+        <img class="contact-image" src="assets/img/NUNGU DIAMONDS RINGS_-22.webp" alt="Nungu Diamonds campaign detail" loading="lazy">
         <div class="section-label light">New business <span>{{ page === 'home' ? '04' : 'End' }}</span></div>
         <p>Have an idea, a challenge,<br>or an ambitious brief?</p>
         <a href="mailto:therofnetwork@gmail.com">Let's make the<br><i>next clear move.</i> <span>↗</span></a>
@@ -174,7 +265,7 @@
     </main>
 
     <footer>
-      <a class="brand footer-brand" routerLink="/"><span class="brand-mark">R<span>•</span>F</span><span class="brand-name">The ROF<br>Network</span></a>
+      <a class="brand footer-brand" routerLink="/" (click)="goHome()"><span class="brand-mark">R<span>•</span>F</span><span class="brand-name">The ROF<br>Network</span></a>
       <div><span>Based in Johannesburg</span><span>Working everywhere</span></div>
       <div><a href="mailto:therofnetwork@gmail.com">Email ↗</a><a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn ↗</a></div>
       <span>© 2026 The ROF Network</span>
