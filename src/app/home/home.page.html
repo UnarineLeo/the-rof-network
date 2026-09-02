@@ -40,29 +40,29 @@
 
   <div class="capabilities-strip" aria-label="Capabilities"><div>Strategy <i>•</i> Creative direction <i>•</i> Production <i>•</i> Growth marketing <i>•</i> Cultural intelligence <i>•</i> Strategy <i>•</i> Creative direction <i>•</i> Production <i>•</i> Growth marketing <i>•</i> Cultural intelligence <i>•</i></div></div>
 
-  <section class="home-portfolio section-pad">
+  <section class="home-case-studies section-pad">
     <div class="section-label">Selected work <span>02</span></div>
-    <div class="home-portfolio-header">
+    <div class="home-case-studies-header">
       <h2>Case<br><i>studies.</i></h2>
       <p>A selection of strategy, direction and production work across luxury, culture, fashion and FMCG.</p>
     </div>
-    <div class="home-portfolio-grid">
-      @for (project of projects.slice(0, 4); track project.client; let i = $index) {
-        <article class="portfolio-card" [class]="'portfolio-card ' + project.className">
-          <a class="case-card-link" [routerLink]="['/portfolio', project.slug]" [attr.aria-label]="'Read the ' + project.client + ' case study'">
+    <div class="home-case-studies-grid">
+      @for (project of projects.slice(0, 6); track project.client; let i = $index) {
+        <article class="home-case-card" [class]="'home-case-card ' + project.className">
+          <a class="case-card-link" [routerLink]="['/case-studies', project.slug]" [attr.aria-label]="'Read the ' + project.client + ' case study'">
             <div class="project-art"><img [src]="project.image" [alt]="project.client + ' — ' + project.title" [style.object-position]="project.imagePosition" loading="lazy"><span class="art-label">Case / {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span></div>
-            <div class="portfolio-card-body">
-              <div class="portfolio-card-meta"><span>{{ project.type }}</span><span>{{ project.year }}</span></div>
+            <div class="home-case-card-body">
+              <div class="home-case-card-meta"><span>{{ project.type }}</span><span>{{ project.year }}</span></div>
               <h3>{{ project.client }}</h3>
-              <p class="portfolio-card-title">{{ project.title }}</p>
-              <p class="portfolio-card-summary">{{ project.summary }}</p>
-              <span class="portfolio-card-link">View case study</span>
+              <p class="home-case-card-title">{{ project.title }}</p>
+              <p class="home-case-card-summary">{{ project.summary }}</p>
+              <span class="home-case-card-link">View case study</span>
             </div>
           </a>
         </article>
       }
     </div>
-    <a class="portfolio-all-link" routerLink="/portfolio"><span>View all projects</span></a>
+    <a class="home-case-all-link" routerLink="/case-studies"><span>View all case studies</span></a>
   </section>
 
   <section class="system-teaser section-pad">

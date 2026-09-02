@@ -1,0 +1,51 @@
+<app-site-layout activePage="case-studies">
+  <section class="case-index-hero">
+    <div class="case-index-hero-copy">
+      <div class="eyebrow"><span class="status-dot"></span> Selected client work · 2025—2026</div>
+      <h1>Case<br><i>studies.</i></h1>
+      <p>Strategy, direction and production for brands moving through luxury, fashion, culture, entertainment and FMCG.</p>
+    </div>
+    <div class="case-index-hero-panel" aria-hidden="true">
+      <span>Archive</span>
+      <b>09</b>
+      <div><span>Strategy</span><span>Culture</span><span>Production</span></div>
+    </div>
+  </section>
+
+  <section class="case-index section-pad">
+    <div class="section-label">The work <span>01—09</span></div>
+    <div class="case-index-toolbar">
+      <div>
+        <h2>Work with a<br><i>reason to exist.</i></h2>
+        <p>Explore the thinking, craft and outcomes behind each collaboration.</p>
+      </div>
+      <div class="case-filters" aria-label="Filter case studies">
+        @for (filter of filters; track filter) {
+          <button type="button" (click)="setFilter(filter)" [class.active]="selectedFilter === filter">{{ filter }}</button>
+        }
+      </div>
+    </div>
+
+    <div class="case-index-grid">
+      @for (project of visibleProjects(); track project.client; let i = $index) {
+        <article class="case-index-card">
+          <a [routerLink]="['/case-studies', project.slug]" [attr.aria-label]="'Read the ' + project.client + ' case study'">
+            <div class="case-index-art">
+              <img [src]="project.image" [alt]="project.client + ' — ' + project.title" [style.object-position]="project.imagePosition" loading="lazy">
+              <span>0{{ i + 1 }}</span>
+            </div>
+            <div class="case-index-card-body">
+              <div><span>{{ project.type }}</span><span>{{ project.year }}</span></div>
+              <h3>{{ project.client }}</h3>
+              <p class="case-index-title">{{ project.title }}</p>
+              <p class="case-index-summary">{{ project.summary }}</p>
+              <span class="case-index-link">View case study</span>
+            </div>
+          </a>
+        </article>
+      } @empty {
+        <p class="case-index-empty">No case studies in this view.</p>
+      }
+    </div>
+  </section>
+</app-site-layout>

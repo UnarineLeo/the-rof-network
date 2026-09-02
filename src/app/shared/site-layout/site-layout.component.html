@@ -8,7 +8,7 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a routerLink="/" (click)="goHome()" [class.active]="activePage === 'home'">Home</a>
-        <a routerLink="/portfolio" [class.active]="activePage === 'portfolio'">Current portfolio</a>
+        <a routerLink="/case-studies" [class.active]="activePage === 'case-studies'">Case studies</a>
         <a routerLink="/services" [class.active]="activePage === 'services'">Services</a>
         <a routerLink="/growth-system" [class.active]="activePage === 'growth'">The growth system</a>
       </nav>
@@ -22,7 +22,7 @@
     <div class="mobile-menu" [class.open]="menuOpen">
       <nav>
         <a routerLink="/" (click)="goHome()"><span>01</span>Home</a>
-        <a routerLink="/portfolio" (click)="closeMenu()"><span>02</span>Current portfolio</a>
+        <a routerLink="/case-studies" (click)="closeMenu()"><span>02</span>Case studies</a>
         <a routerLink="/services" (click)="closeMenu()"><span>03</span>Services</a>
         <a routerLink="/growth-system" (click)="closeMenu()"><span>04</span>The growth system</a>
       </nav>
@@ -54,7 +54,7 @@
         <nav aria-label="Footer navigation">
           <span>Explore</span>
           <a routerLink="/">Home</a>
-          <a routerLink="/portfolio">Current portfolio</a>
+          <a routerLink="/case-studies">Case studies</a>
           <a routerLink="/services">Services</a>
           <a routerLink="/growth-system">The growth system</a>
         </nav>
