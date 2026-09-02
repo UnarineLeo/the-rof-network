@@ -3,13 +3,13 @@
     <header class="case-hero">
       <img [src]="project().image" [alt]="project().client + ' — ' + project().title" [style.object-position]="project().imagePosition" fetchpriority="high">
       <div class="case-hero-shade"></div>
-      <a class="case-back" routerLink="/portfolio">← All case studies</a>
+      <a class="case-back" routerLink="/portfolio">All case studies</a>
       <div class="case-heading">
         <span>{{ project().type }} · {{ project().year }}</span>
         <h1>{{ project().client }}</h1>
         <p>{{ project().title }}</p>
       </div>
-      <span class="case-scroll">Scroll to explore ↓</span>
+      <span class="case-scroll">Scroll to explore</span>
     </header>
 
     <section class="case-overview section-pad">
@@ -58,7 +58,7 @@
 
     <a class="next-case" [routerLink]="['/portfolio', nextProject().slug]" (click)="showNextCase()">
       <span>Next case study</span>
-      <div><b>{{ nextProject().client }}</b><i>↗</i></div>
+      <div><b>{{ nextProject().client }}</b></div>
     </a>
   </article>
 </app-site-layout>

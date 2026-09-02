@@ -7,7 +7,7 @@
   </section>
   <section class="services-list section-pad">
     @for (service of services; track service.no) {
-      <article class="service-row"><span class="service-no">{{ service.no }}</span><h2>{{ service.title }}</h2><div class="service-detail"><p>{{ service.copy }}</p><ul>@for (item of service.deliverables; track item) { <li>{{ item }}</li> }</ul></div><span class="service-arrow">↗</span></article>
+      <article class="service-row"><span class="service-no">{{ service.no }}</span><h2>{{ service.title }}</h2><div class="service-detail"><p>{{ service.copy }}</p><ul>@for (item of service.deliverables; track item) { <li>{{ item }}</li> }</ul></div></article>
     }
   </section>
   <section class="engagement section-pad">

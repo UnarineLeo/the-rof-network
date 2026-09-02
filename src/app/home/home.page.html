@@ -33,37 +33,41 @@
     <div class="section-label">What we do <span>01</span></div>
     <div class="manifesto-copy">
       <h2>We connect the <i>thinking</i><br>to the <i>making.</i></h2>
-      <div><p>We build meaningful connections between brands, people and culture—combining strategy, creativity and data intelligence to turn business objectives into work that creates genuine impact.</p><a class="text-link" routerLink="/services">How we can work together <span>↗</span></a></div>
+      <div><p>We build meaningful connections between brands, people and culture—combining strategy, creativity and data intelligence to turn business objectives into work that creates genuine impact.</p><a class="text-link" routerLink="/services">How we can work together</a></div>
     </div>
     <p class="manifesto-note">Our role is to bridge strategy and execution, ensuring every creative decision is informed by insight and contributes to a measurable objective.</p>
-    <div class="manifesto-gallery">
-      <figure><img src="assets/img/GALXBOY_SUNCITY_DAY1-3.webp" alt="Galxboy Sun City campaign setting" loading="lazy"><figcaption>From the world around the brand</figcaption></figure>
-      <figure><img src="assets/img/AMANTE COLLECTION_-195.webp" alt="Amante jewellery campaign detail" loading="lazy"><figcaption>To the smallest product detail</figcaption></figure>
-    </div>
   </section>
 
-  <div class="capabilities-strip" aria-label="Capabilities"><div>Strategy <i>↗</i> Creative direction <i>↗</i> Production <i>↗</i> Growth marketing <i>↗</i> Cultural intelligence <i>↗</i> Strategy <i>↗</i> Creative direction <i>↗</i> Production <i>↗</i> Growth marketing <i>↗</i> Cultural intelligence <i>↗</i></div></div>
+  <div class="capabilities-strip" aria-label="Capabilities"><div>Strategy <i>•</i> Creative direction <i>•</i> Production <i>•</i> Growth marketing <i>•</i> Cultural intelligence <i>•</i> Strategy <i>•</i> Creative direction <i>•</i> Production <i>•</i> Growth marketing <i>•</i> Cultural intelligence <i>•</i></div></div>
 
-  <section class="selected-work section-pad">
-    <div class="newspaper-topline"><span>The ROF Network · Johannesburg</span><span>Independent creative intelligence</span><span>Vol. 01 · 2026</span></div>
-    <div class="work-intro"><div><span class="newspaper-edition">The work issue</span><h2>Current<br><i>Portfolio</i></h2></div><p><b>Selected stories //</b> Strategy, direction and production across luxury, culture, fashion and FMCG.</p></div>
-    <div class="newspaper-deck"><span>Brand</span><span>Culture</span><span>Production</span><span>Direction</span><span>Growth</span></div>
-    <div class="featured-grid">
+  <section class="home-portfolio section-pad">
+    <div class="section-label">Selected work <span>02</span></div>
+    <div class="home-portfolio-header">
+      <h2>Case<br><i>studies.</i></h2>
+      <p>A selection of strategy, direction and production work across luxury, culture, fashion and FMCG.</p>
+    </div>
+    <div class="home-portfolio-grid">
       @for (project of projects.slice(0, 4); track project.client; let i = $index) {
-        <article class="project-card" [class]="'project-card ' + project.className">
+        <article class="portfolio-card" [class]="'portfolio-card ' + project.className">
           <a class="case-card-link" [routerLink]="['/portfolio', project.slug]" [attr.aria-label]="'Read the ' + project.client + ' case study'">
-          <div class="project-art"><img [src]="project.image" [alt]="project.client + ' — ' + project.title" [style.object-position]="project.imagePosition" loading="lazy"><span class="art-label">Case / {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span><span class="art-client">{{ project.client }}</span></div>
-          <div class="project-meta"><div><span>{{ project.type }} · {{ project.client }}</span><h3>{{ project.title }}</h3><p>{{ project.summary }}</p></div><div class="story-index"><span>{{ project.year }}</span><b>ROF / 0{{ i + 1 }}</b></div></div>
+            <div class="project-art"><img [src]="project.image" [alt]="project.client + ' — ' + project.title" [style.object-position]="project.imagePosition" loading="lazy"><span class="art-label">Case / {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span></div>
+            <div class="portfolio-card-body">
+              <div class="portfolio-card-meta"><span>{{ project.type }}</span><span>{{ project.year }}</span></div>
+              <h3>{{ project.client }}</h3>
+              <p class="portfolio-card-title">{{ project.title }}</p>
+              <p class="portfolio-card-summary">{{ project.summary }}</p>
+              <span class="portfolio-card-link">View case study</span>
+            </div>
           </a>
         </article>
       }
     </div>
-    <a class="wide-link" routerLink="/portfolio"><span>View the complete portfolio</span><b>↗</b></a>
+    <a class="portfolio-all-link" routerLink="/portfolio"><span>View all projects</span></a>
   </section>
 
   <section class="system-teaser section-pad">
     <div class="section-label">Our approach <span>03</span></div>
     <div class="system-title"><div class="orbit"><span>01</span><span>03</span><span>05</span></div><h2>Understanding<br>before <i>making.</i></h2></div>
-    <div class="system-summary"><p>Five connected moves. One clear line from understanding the real problem to measuring the impact of the work.</p><a class="text-link" routerLink="/growth-system">Explore the ROF system <span>↗</span></a></div>
+    <div class="system-summary"><p>Five connected moves. One clear line from understanding the real problem to measuring the impact of the work.</p><a class="text-link" routerLink="/growth-system">Explore the ROF system</a></div>
   </section>
 </app-site-layout>

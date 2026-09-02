@@ -17,7 +17,7 @@
           <a class="case-card-link" [routerLink]="['/portfolio', project.slug]" [attr.aria-label]="'Read the ' + project.client + ' case study'">
           <div class="project-art"><img [src]="project.image" [alt]="project.client + ' — ' + project.title" [style.object-position]="project.imagePosition" loading="lazy"><span class="art-label">Project / {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span><span class="art-client">{{ project.client }}</span></div>
           <div class="portfolio-meta"><span>{{ project.type }} · {{ project.year }}</span><h2>{{ project.client }}</h2><p>{{ project.title }}</p><div class="case-copy"><p>{{ project.summary }}</p><p><b>Impact</b>{{ project.impact }}</p></div></div>
-          <span class="case-card-cta">View case study <b>↗</b></span>
+          <span class="case-card-cta">View case study</span>
           </a>
         </article>
       } @empty { <p>No projects in this view.</p> }
