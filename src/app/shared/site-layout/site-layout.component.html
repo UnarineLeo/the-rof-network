@@ -1,0 +1,80 @@
+<ion-content [fullscreen]="true">
+  <div class="site-shell" [class.menu-is-open]="menuOpen">
+    <header class="site-header">
+      <a class="brand" routerLink="/" (click)="goHome()" aria-label="The ROF Network home">
+        <span class="brand-mark">R<span>•</span>F</span>
+        <span class="brand-name">The ROF<br>Network</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a routerLink="/" (click)="goHome()" [class.active]="activePage === 'home'">Home</a>
+        <a routerLink="/portfolio" [class.active]="activePage === 'portfolio'">Current portfolio</a>
+        <a routerLink="/services" [class.active]="activePage === 'services'">Services</a>
+        <a routerLink="/growth-system" [class.active]="activePage === 'growth'">The growth system</a>
+      </nav>
+
+      <a class="header-cta" href="mailto:therofnetwork@gmail.com">Start a project <span>↗</span></a>
+      <button class="menu-button" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <div class="mobile-menu" [class.open]="menuOpen">
+      <nav>
+        <a routerLink="/" (click)="goHome()"><span>01</span>Home</a>
+        <a routerLink="/portfolio" (click)="closeMenu()"><span>02</span>Current portfolio</a>
+        <a routerLink="/services" (click)="closeMenu()"><span>03</span>Services</a>
+        <a routerLink="/growth-system" (click)="closeMenu()"><span>04</span>The growth system</a>
+      </nav>
+      <a href="mailto:therofnetwork@gmail.com">therofnetwork&#64;gmail.com ↗</a>
+    </div>
+
+    <main>
+      <ng-content></ng-content>
+
+      <!-- <section class="contact section-pad">
+        <img class="contact-image" src="assets/img/NUNGU DIAMONDS RINGS_-22.webp" alt="Nungu Diamonds campaign detail" loading="lazy">
+        <div class="section-label light">New business <span>{{ activePage === 'home' ? '04' : 'End' }}</span></div>
+        <p>Have an idea, a challenge,<br>or an ambitious brief?</p>
+        <a href="mailto:therofnetwork@gmail.com">Let's make the<br><i>next clear move.</i> <span>↗</span></a>
+      </section> -->
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-intro">
+        <a class="brand footer-brand" routerLink="/" (click)="goHome()" aria-label="The ROF Network home">
+          <span class="brand-mark">R<span>•</span>F</span>
+          <span class="brand-name">The ROF<br>Network</span>
+        </a>
+        <p>Strategy, creativity and cultural intelligence<br>for brands ready to move forward.</p>
+        <a class="footer-email" href="mailto:therofnetwork@gmail.com">therofnetwork&#64;gmail.com <ion-icon name="mail-outline" aria-hidden="true"></ion-icon></a>
+      </div>
+
+      <div class="footer-directory">
+        <nav aria-label="Footer navigation">
+          <span>Explore</span>
+          <a routerLink="/">Home</a>
+          <a routerLink="/portfolio">Current portfolio</a>
+          <a routerLink="/services">Services</a>
+          <a routerLink="/growth-system">The growth system</a>
+        </nav>
+        <div>
+          <span>Connect</span>
+          <a href="mailto:therofnetwork@gmail.com"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon><span>Email</span></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener"><ion-icon name="logo-instagram" aria-hidden="true"></ion-icon><span>Instagram</span></a>
+        </div>
+        <div>
+          <span>Studio</span>
+          <p>Johannesburg,<br>South Africa</p>
+          <p>Working everywhere</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 The ROF Network</span>
+        <span>Independent creative intelligence</span>
+        <button type="button" (click)="scrollToTop()">Back to top ↑</button>
+      </div>
+    </footer>
+  </div>
+</ion-content>

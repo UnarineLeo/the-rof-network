@@ -1,0 +1,17 @@
+<app-site-layout activePage="growth">
+  <section class="growth-hero">
+    <div class="growth-copy"><div class="eyebrow"><span class="status-dot"></span> The ROF Growth System</div><h1>Every project<br>begins with<br><i>understanding.</i></h1><p>A practical framework connecting research, strategy, creativity, execution and real-world learning.</p></div>
+    <div class="growth-wheel" aria-hidden="true"><img src="assets/img/OMO DAY 1 - STORIES_-4.webp" alt=""><div class="wheel-ring"><span>UNDERSTAND · DEFINE · IMAGINE · BUILD · MEASURE · </span></div><div class="wheel-core">R<span>O</span>F</div></div>
+  </section>
+  <section class="growth-principle section-pad">
+    <div class="section-label">The principle <span>01</span></div>
+    <p>Creativity is not decoration. It is a business tool capable of changing perception, building trust and creating meaningful connections between brands and people.</p>
+    <h2>Research creates understanding. Strategy creates direction. Creativity creates connection. <i>Execution creates impact.</i></h2>
+  </section>
+  <section class="growth-steps section-pad">
+    @for (step of growthSteps; track step.no) { <article class="growth-step"><span>{{ step.no }}</span><h2>{{ step.word }}</h2><h3>{{ step.title }}</h3><p>{{ step.copy }}</p></article> }
+  </section>
+  <section class="growth-result section-pad">
+    <div class="section-label light">The outcome <span>03</span></div><h2>Thoughtful.<br>Commercially effective.<br><i>Culturally meaningful.</i></h2><p>The most valuable creative work does not simply make brands look better—it helps them become more relevant and more valuable to the people they serve.</p>
+  </section>
+</app-site-layout>

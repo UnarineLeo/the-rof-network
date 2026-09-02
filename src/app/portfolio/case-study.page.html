@@ -1,0 +1,64 @@
+<app-site-layout activePage="portfolio">
+  <article class="case-study">
+    <header class="case-hero">
+      <img [src]="project().image" [alt]="project().client + ' — ' + project().title" [style.object-position]="project().imagePosition" fetchpriority="high">
+      <div class="case-hero-shade"></div>
+      <a class="case-back" routerLink="/portfolio">← All case studies</a>
+      <div class="case-heading">
+        <span>{{ project().type }} · {{ project().year }}</span>
+        <h1>{{ project().client }}</h1>
+        <p>{{ project().title }}</p>
+      </div>
+      <span class="case-scroll">Scroll to explore ↓</span>
+    </header>
+
+    <section class="case-overview section-pad">
+      <div class="case-kicker">Case study / {{ project().client }}</div>
+      <h2>{{ project().summary }}</h2>
+      <dl>
+        <div><dt>Client</dt><dd>{{ project().client }}</dd></div>
+        <div><dt>Discipline</dt><dd>{{ project().type }}</dd></div>
+        <div><dt>Period</dt><dd>{{ project().year }}</dd></div>
+        <div><dt>Studio</dt><dd>The ROF Network</dd></div>
+      </dl>
+    </section>
+
+    <section class="case-chapter case-challenge section-pad">
+      <div class="case-chapter-no">01 / The challenge</div>
+      <h2>A clear problem<br>worth <i>solving.</i></h2>
+      <p>{{ details().challenge }}</p>
+    </section>
+
+    <figure class="case-media case-media-wide">
+      <img [src]="project().image" [alt]="project().client + ' campaign work'" [style.object-position]="project().imagePosition" loading="lazy">
+      <figcaption><span>Campaign study</span><span>ROF / {{ project().year }}</span></figcaption>
+    </figure>
+
+    <section class="case-chapter case-insight section-pad">
+      <div class="case-chapter-no">02 / The strategic insight</div>
+      <div class="case-chapter-grid">
+        <h2>Find the thought<br>that makes the<br>work <i>move.</i></h2>
+        <p>{{ details().insight }}</p>
+      </div>
+    </section>
+
+    <section class="case-execution section-pad">
+      <div class="case-chapter-no">03 / The execution</div>
+      <div class="case-execution-grid">
+        <figure><img [src]="project().image" alt="" [style.object-position]="project().imagePosition" loading="lazy"></figure>
+        <div><h2>Strategy,<br>made <i>visible.</i></h2><p>{{ details().execution }}</p></div>
+      </div>
+    </section>
+
+    <section class="case-result section-pad">
+      <div class="case-chapter-no">04 / The result</div>
+      <p>Outcome</p>
+      <h2>{{ project().impact }}</h2>
+    </section>
+
+    <a class="next-case" [routerLink]="['/portfolio', nextProject().slug]" (click)="showNextCase()">
+      <span>Next case study</span>
+      <div><b>{{ nextProject().client }}</b><i>↗</i></div>
+    </a>
+  </article>
+</app-site-layout>

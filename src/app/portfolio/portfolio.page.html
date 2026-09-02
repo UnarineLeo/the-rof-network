@@ -1,0 +1,26 @@
+<app-site-layout activePage="portfolio">
+  <section class="page-hero portfolio-hero">
+    <img class="page-hero-media" src="assets/img/GALXBOY_SUNCITY_DAY1-7.webp" alt="Sun City campaign photographed by The ROF Network" fetchpriority="high">
+    <div class="portfolio-dateline"><span>The ROF Network · Work Edition</span><span>Johannesburg · 2026</span></div>
+    <div class="eyebrow"><span class="status-dot"></span> Selected client case studies · 2025—2026</div>
+    <h1>Work with a<br><i>reason to exist.</i></h1>
+    <p>Strategy, direction and production for brands moving through luxury, fashion, culture, entertainment and FMCG.</p>
+  </section>
+  <section class="portfolio-list section-pad">
+    <div class="portfolio-paper-head"><span>Archive / 01—09</span><h2>The stories<br><i>behind the work.</i></h2><span>Filed by The ROF Network</span></div>
+    <div class="filters" aria-label="Filter projects">
+      @for (filter of filters; track filter) { <button type="button" (click)="setFilter(filter)" [class.active]="selectedFilter === filter">{{ filter }}</button> }
+    </div>
+    <div class="portfolio-grid">
+      @for (project of visibleProjects(); track project.client; let i = $index) {
+        <article class="portfolio-item" [class]="'portfolio-item ' + project.className">
+          <a class="case-card-link" [routerLink]="['/portfolio', project.slug]" [attr.aria-label]="'Read the ' + project.client + ' case study'">
+          <div class="project-art"><img [src]="project.image" [alt]="project.client + ' — ' + project.title" [style.object-position]="project.imagePosition" loading="lazy"><span class="art-label">Project / {{ i + 1 < 10 ? '0' + (i + 1) : i + 1 }}</span><span class="art-client">{{ project.client }}</span></div>
+          <div class="portfolio-meta"><span>{{ project.type }} · {{ project.year }}</span><h2>{{ project.client }}</h2><p>{{ project.title }}</p><div class="case-copy"><p>{{ project.summary }}</p><p><b>Impact</b>{{ project.impact }}</p></div></div>
+          <span class="case-card-cta">View case study <b>↗</b></span>
+          </a>
+        </article>
+      } @empty { <p>No projects in this view.</p> }
+    </div>
+  </section>
+</app-site-layout>
