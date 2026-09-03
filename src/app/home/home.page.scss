@@ -1,0 +1,55 @@
+.home-identity { background: var(--paper); }
+.identity-grid { margin-top: clamp(60px, 8vw, 118px); display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr); gap: 9vw; align-items: end; }
+.identity-grid h2, .home-offer-header h2, .home-audience-header h2 { margin: 0; font-size: clamp(54px, 7.4vw, 114px); line-height: .88; letter-spacing: -.065em; font-weight: 500; }
+.identity-grid h2 i, .home-offer-header h2 i { color: var(--acid); }
+.identity-copy p, .home-offer-header p { margin: 0; color: #5f5f5f; font-size: 16px; line-height: 1.65; }
+.identity-copy p + p { margin-top: 20px; }
+.identity-principles { margin-top: clamp(75px, 9vw, 135px); display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); }
+.identity-principles article { min-height: 235px; padding: 20px 28px 10px 0; border-right: 1px solid var(--line); }
+.identity-principles article + article { padding-left: 28px; }
+.identity-principles article:last-child { border-right: 0; }
+.identity-principles span, .home-service-card > span, .audience-grid span { font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+.identity-principles h3, .audience-grid h3 { margin: 62px 0 14px; font-size: clamp(25px, 2.5vw, 38px); line-height: 1; letter-spacing: -.04em; font-weight: 500; }
+.identity-principles p, .audience-grid p { max-width: 330px; margin: 0; color: #666; font-size: 13px; line-height: 1.55; }
+
+.home-offer { background: var(--acid); }
+.home-offer-header { margin-top: clamp(60px, 8vw, 110px); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr); gap: 9vw; align-items: end; }
+.home-offer-header h2 i { color: var(--paper); }
+.home-offer-header > div { padding-top: 20px; border-top: 1px solid var(--ink); }
+.home-offer-header p { margin-bottom: 30px; color: var(--ink); }
+.home-service-grid { margin-top: clamp(70px, 9vw, 130px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.home-service-card { min-height: 295px; padding: 20px 20px 22px; border-right: 1px solid rgba(5,5,5,.28); display: flex; flex-direction: column; }
+.home-service-card:first-child { padding-left: 0; }
+.home-service-card:last-child { padding-right: 0; border-right: 0; }
+.home-service-card h3 { margin: auto 0 20px; font-size: clamp(23px, 2.2vw, 34px); line-height: .95; letter-spacing: -.045em; font-weight: 500; }
+.home-service-card p { margin: 0; font-size: 12px; line-height: 1.5; }
+
+.home-audience { background: var(--ink); color: var(--paper); }
+.home-audience-header { margin-top: clamp(60px, 8vw, 110px); display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(260px, .55fr); gap: 9vw; align-items: end; }
+.home-audience-header h2 i { color: var(--acid); }
+.home-audience-header > p { margin: 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.42); color: #aaa; font-size: 15px; line-height: 1.6; }
+.audience-grid { margin-top: clamp(70px, 9vw, 130px); display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,.3); }
+.audience-grid article { min-height: 280px; padding: 20px 32px 24px 0; border-right: 1px solid rgba(255,255,255,.18); }
+.audience-grid article + article { padding-left: 32px; }
+.audience-grid article:last-child { border-right: 0; }
+.audience-grid span { color: var(--acid); }
+.audience-grid h3 { margin-top: 82px; }
+.audience-grid p { color: #aaa; }
+
+@media (max-width: 900px) {
+  .identity-grid, .home-offer-header, .home-audience-header { grid-template-columns: 1fr; gap: 42px; }
+  .identity-copy, .home-offer-header > div, .home-audience-header > p { max-width: 560px; }
+  .home-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 1px solid var(--ink); }
+  .home-service-card, .home-service-card:first-child, .home-service-card:last-child { min-height: 250px; padding: 20px; border-right: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+}
+
+@media (max-width: 620px) {
+  .identity-grid h2, .home-offer-header h2, .home-audience-header h2 { font-size: 54px; }
+  .identity-principles, .audience-grid { grid-template-columns: 1fr; }
+  .identity-principles article, .identity-principles article + article, .audience-grid article, .audience-grid article + article { min-height: 210px; padding: 20px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .audience-grid article, .audience-grid article + article { border-color: rgba(255,255,255,.18); }
+  .identity-principles article:last-child, .audience-grid article:last-child { border-bottom: 0; }
+  .identity-principles h3, .audience-grid h3 { margin-top: 52px; }
+  .home-service-grid { grid-template-columns: 1fr; }
+  .home-service-card, .home-service-card:first-child, .home-service-card:last-child { min-height: 215px; }
+}

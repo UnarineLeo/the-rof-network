@@ -96,13 +96,8 @@ h1 em, h1 i, h2 i { font-family: var(--serif); font-weight: 400; }
 .section-pad { padding: clamp(90px, 11vw, 175px) clamp(24px, 5vw, 88px); }
 .section-label { border-top: 1px solid var(--line); padding-top: 15px; display: flex; justify-content: space-between; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
 .section-label.light { border-color: rgba(255,255,255,.25); }
-.manifesto { background: var(--surface); }
-.manifesto-copy { margin-top: clamp(60px, 8vw, 118px); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, .5fr); gap: 9vw; align-items: end; }
-.manifesto-copy h2 { margin: 0; font-size: clamp(50px, 7vw, 110px); line-height: .91; letter-spacing: -.06em; font-weight: 500; }
-.manifesto-copy h2 i { color: var(--acid); }
-.manifesto-copy p, .system-summary p { margin: 0 0 34px; font-size: 16px; line-height: 1.65; color: #626262; }
+.system-summary p { margin: 0 0 34px; font-size: 16px; line-height: 1.65; color: #626262; }
 .text-link { display: inline-block; padding-bottom: 7px; border-bottom: 1px solid currentColor; font-size: 12px; font-weight: 600; }
-.manifesto-note { max-width: 700px; margin: clamp(70px, 9vw, 135px) 0 0 auto; padding-top: 17px; border-top: 1px solid var(--line); font-size: clamp(20px, 2.2vw, 32px); line-height: 1.25; letter-spacing: -.03em; }
 .capabilities-strip { overflow: hidden; padding: 19px 0; background: var(--signal); color: var(--ink); font-size: clamp(16px, 2vw, 28px); font-weight: 600; text-transform: uppercase; letter-spacing: -.03em; white-space: nowrap; }
 .capabilities-strip div { width: max-content; animation: ticker 24s linear infinite; }
 .capabilities-strip i { margin: 0 30px; font-family: var(--serif); font-weight: 400; }
@@ -275,8 +270,7 @@ h1 em, h1 i, h2 i { font-family: var(--serif); font-weight: 400; }
   .hero-visual { position: absolute; order: initial; inset: 0; width: 100%; height: auto; max-height: none; }
   .hero-bottom { order: 3; max-width: none; margin-top: 32px; padding-left: 0; }
   .hero-index { display: none; }
-  .manifesto-copy, .system-title { grid-template-columns: 1fr; }
-  .manifesto-copy > div { max-width: 500px; margin-top: 40px; }
+  .system-title { grid-template-columns: 1fr; }
   .home-case-studies-header { grid-template-columns: 1fr; }
   .home-case-studies-header p { max-width: 500px; }
   .home-case-studies-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -311,8 +305,6 @@ h1 em, h1 i, h2 i { font-family: var(--serif); font-weight: 400; }
   .hero-bottom p { max-width: 210px; font-size: 12px; }
   .hero-index { display: none; }
   .section-pad { padding-top: 90px; padding-bottom: 90px; }
-  .manifesto-copy { gap: 0; }
-  .manifesto-copy h2 { font-size: 53px; }
   .home-case-studies-header { margin-bottom: 45px; gap: 30px; }
   .home-case-studies-header h2 { font-size: 66px; }
   .home-case-studies-grid { grid-template-columns: 1fr; gap: 24px; }

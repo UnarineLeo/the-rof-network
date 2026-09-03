@@ -1,11 +1,13 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { PROJECTS } from '../shared/content.data';
+import { PROJECTS, SERVICES } from '../shared/content.data';
 import { SiteLayoutComponent } from '../shared/site-layout/site-layout.component';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.page.html',
+  styleUrls: ['./home.page.scss'],
+  encapsulation: ViewEncapsulation.None,
   imports: [RouterLink, SiteLayoutComponent],
 })
 export class HomePage implements OnInit, OnDestroy {
@@ -14,6 +16,7 @@ export class HomePage implements OnInit, OnDestroy {
   activeHeroSlide = 0;
   heroPaused = false;
   readonly projects = PROJECTS;
+  readonly services = SERVICES;
   readonly heroSlides = [
     { image: 'assets/img/bts_-12.webp', alt: 'Fashion campaign photographed by The ROF Network', discipline: 'Creative production', location: 'Johannesburg · 2025', position: 'center 31%' },
     { image: 'assets/img/NUNGU DIAMONDS RINGS_-22.webp', alt: 'Diamond rings photographed for Nungu Diamonds', discipline: 'Luxury brand direction', location: 'Nungu · 2025', position: 'center' },
