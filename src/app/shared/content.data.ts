@@ -12,15 +12,14 @@ export interface Project {
 }
 
 export const PROJECTS: readonly Project[] = [
-  { slug: 'nungu-diamonds', client: 'Nungu Diamonds', title: 'Digital brand transformation', year: '2025—26', type: 'Brand strategy', className: 'nungu', image: 'assets/img/NUNGU DIAMONDS RINGS_-22.webp', imagePosition: 'center', summary: 'A premium digital refresh connecting positioning, campaign direction, customer data and collection launches.', impact: 'A more cohesive luxury presence, stronger customer perception and a scalable marketing system.' },
-  { slug: 'luto-rsa', client: 'Luto RSA', title: 'Lifestyle & e-commerce launch', year: '2025—26', type: 'Creative production', className: 'luto', image: 'assets/img/11LUTO.webp', imagePosition: 'center', summary: 'A botanical-garden campaign and high-volume e-commerce production built for a multi-brand marketplace.', impact: 'A hero film, ten social reels and more than 500 e-commerce images delivered across two productions.' },
-  { slug: 'castle-double-malt', client: 'Castle Double Malt', title: 'Culture in real time', year: '2025', type: 'Campaign', className: 'castle', image: 'assets/img/Castle.webp', imagePosition: 'center', summary: 'Fast-turnaround event photography and social-first film across a year of national brand activations.', impact: 'Consistent, campaign-ready storytelling delivered to strict FMCG brand standards.' },
-  { slug: 'culture-club', client: 'Culture Club', title: 'An inaugural point of view', year: '2025', type: 'Editorial', className: 'culture', image: 'assets/img/bts_-12.webp', imagePosition: 'center 35%', summary: 'Cover stories and commercial editorials translating each issue into a distinct visual world.', impact: 'Multiple launch covers and partner campaigns for Puma and Nike.' },
-  { slug: 'sedza-zwau', client: 'Sedza Zwau', title: 'A living African art platform', year: '2025—Now', type: 'Culture', className: 'sedza', image: 'assets/img/bts_-16.webp', imagePosition: 'center 34%', summary: 'Venda philosophy reimagined through photography, film, language and a connected digital narrative.', impact: 'An original cultural property built to scale into exhibitions, publishing and international collaboration.' },
-  { slug: 'omo', client: 'OMO', title: 'The activation, extended', year: '2026', type: 'Campaign', className: 'omo', image: 'assets/img/OMO DAY 1 - STORIES_-4.webp', imagePosition: 'center', summary: 'Live brand activation coverage shaped into a versatile library of photography and social-first video.', impact: 'Authentic event moments extended into ongoing digital campaign value.' },
-  { slug: 'amante', client: 'Amante', title: 'Built from the ground up', year: '2025', type: 'Brand strategy', className: 'amante', image: 'assets/img/AMANTE COLLECTION_-195.webp', imagePosition: 'center', summary: 'A strategic foundation defining the brand position, audience, voice and future creative direction.', impact: 'A clear, consistent framework designed to scale with the business.' },
-  { slug: 'k-keed', client: 'K.Keed', title: 'Bite the Bullet', year: '2025', type: 'Creative production', className: 'kkeed', image: 'assets/img/GALXBOY_SUNCITY_DAY1-7.webp', imagePosition: 'center', summary: 'Photography and art direction translating a new body of music into a recognisable visual identity.', impact: 'A cohesive album world across streaming, press and digital promotion.' },
-  { slug: 'milly-eyewear', client: 'Milly Eyewear', title: 'A sharper point of view', year: '2026', type: 'Brand strategy', className: 'milly', image: 'assets/img/22AMANTE.webp', imagePosition: 'center', summary: 'Brand refinement, premium campaign imagery and a connected product launch strategy.', impact: 'Stronger product storytelling and a scalable visual system for future collection launches.' },
+  { slug: 'nungu-diamonds', client: 'Nungu Diamonds', title: 'Digital Brand Transformation & Marketing Strategy', year: '2025—2026', type: 'Brand strategy', className: 'nungu', image: 'assets/img/NUNGU DIAMONDS RINGS_-22.webp', imagePosition: 'center', summary: 'A complete digital brand refresh that elevated luxury positioning across the website, email, social media, campaign content and customer communications.', impact: 'A connected digital presence designed to express a stronger and more consistent luxury position.' },
+  { slug: 'luto-rsa', client: 'Luto RSA', title: 'Lifestyle Campaign Production & E-commerce Content Creation', year: '2024—2025', type: 'Creative production', className: 'luto', image: 'assets/img/11LUTO.webp', imagePosition: 'center', summary: 'Lifestyle campaign and e-commerce content production created to launch multiple fashion brands across web, social and digital marketing.', impact: 'A versatile campaign and commerce content library supporting multiple brands across digital channels.' },
+  { slug: 'castle-double-malt', client: 'Castle Double Malt', title: 'Social Content Production & Event Campaign Coverage', year: '2025', type: 'Campaign', className: 'castle', image: 'assets/img/Castle.webp', imagePosition: 'center', summary: 'Social-first photography and video coverage for influencer campaigns and live activations, delivered within fast turnaround windows.', impact: 'Fast, campaign-ready photography and video that extended live moments into social content.' },
+  { slug: 'culture-club', client: 'Culture Club Magazine', title: 'Editorial Cover Photography & Commercial Campaign Production', year: '2025', type: 'Editorial', className: 'culture', image: 'assets/img/bts_-12.webp', imagePosition: 'center 35%', summary: 'Inaugural cover and editorial photography that established the publication’s visual identity while supporting campaigns for Puma and Nike.', impact: 'A defined editorial identity for the publication and commercial campaign work for its partners.' },
+  { slug: 'sedza-zwau', client: 'Sedza Zwau', title: 'Contemporary African Art Platform', year: '2025—Present', type: 'Culture', className: 'sedza', image: 'assets/img/bts_-16.webp', imagePosition: 'center 34%', summary: 'A multidisciplinary platform rooted in Venda philosophy, bringing photography, film, language and digital storytelling into one cultural project.', impact: 'A connected cultural platform bringing multiple creative disciplines into one evolving body of work.' },
+  { slug: 'omo', client: 'OMO', title: 'Brand Activation Content Production & Experiential Campaign Coverage', year: '2026', type: 'Campaign', className: 'omo', image: 'assets/img/OMO DAY 1 - STORIES_-4.webp', imagePosition: 'center', summary: 'Premium photography and video production for a live activation, extending the campaign through social-first storytelling and fast-turnaround delivery.', impact: 'Premium activation content designed to extend the live experience through social storytelling.' },
+  { slug: 'amante', client: 'Amante', title: 'Building a Brand from the Ground Up', year: '2025', type: 'Brand strategy', className: 'amante', image: 'assets/img/AMANTE COLLECTION_-195.webp', imagePosition: 'center', summary: 'Foundational brand strategy and identity development that gave a new lifestyle brand a clear position, message and platform for future growth.', impact: 'A clear strategic and identity foundation from which the brand can grow.' },
+  { slug: 'k-keed', client: 'K.Keed', title: 'Visual Identity & Album Artwork for Bite the Bullet', year: '2025', type: 'Creative production', className: 'kkeed', image: 'assets/img/GALXBOY_SUNCITY_DAY1-7.webp', imagePosition: 'center', summary: 'Photography-led album artwork that became the visual identity for a commercial music release across streaming, press and promotional channels.', impact: 'A cohesive visual identity carried across the release’s streaming, press and promotional touchpoints.' },
 ];
 
 export interface CaseStudyDetails {
@@ -31,64 +30,59 @@ export interface CaseStudyDetails {
 
 export const CASE_STUDY_DETAILS: Readonly<Record<string, CaseStudyDetails>> = {
   'nungu-diamonds': {
-    challenge: 'Nungu needed its digital presence to carry the same sense of care, rarity and confidence as the jewellery itself, while creating a stronger foundation for future launches.',
-    insight: 'Luxury is built through consistency. Positioning, campaign imagery and the customer journey needed to feel like parts of one considered experience rather than separate marketing outputs.',
-    execution: 'We connected brand positioning, campaign direction, customer data and collection launches into a premium digital system designed to evolve with the business.',
+    challenge: 'Nungu Diamonds needed a complete digital refresh that could elevate its luxury position consistently across every customer-facing channel.',
+    insight: 'The website, email, social media, campaign content and customer communications needed to feel like one considered brand experience.',
+    execution: 'We connected brand and marketing strategy with campaign content and customer communications to create a more cohesive digital presence.',
   },
   'luto-rsa': {
-    challenge: 'A new lifestyle offer needed a distinctive launch world and a deep bank of commerce-ready content capable of serving multiple products and placements.',
-    insight: 'The campaign had to make the brand desirable without losing the clarity and consistency required by a high-volume marketplace.',
-    execution: 'Across two productions, we paired a botanical-garden hero campaign with an efficient e-commerce workflow, delivering film, social edits and a substantial product-image library.',
+    challenge: 'Luto RSA needed lifestyle campaign and e-commerce content capable of launching multiple fashion brands across several digital channels.',
+    insight: 'The work had to balance a distinctive campaign point of view with the clarity and consistency required by e-commerce.',
+    execution: 'We developed campaign and product content for coordinated use across web, social media and digital marketing.',
   },
   'castle-double-malt': {
-    challenge: 'A year of live activations demanded fast, reliable coverage that could capture spontaneous cultural moments and still meet rigorous brand standards.',
-    insight: 'The most useful event content feels immediate in the moment but remains structured enough to travel across a wider campaign.',
-    execution: 'We built a repeatable photography and social-first film approach around the activation calendar, balancing documentary energy with consistent brand craft.',
+    challenge: 'Influencer campaigns and live activations required responsive photography and video within fast turnaround windows.',
+    insight: 'Event content needs to feel immediate while remaining useful as social-first campaign material.',
+    execution: 'We produced photography and video coverage shaped for rapid delivery across social channels.',
   },
   'culture-club': {
-    challenge: 'A new editorial platform needed a recognisable point of view strong enough to launch the publication and flexible enough to hold different cultural stories.',
-    insight: 'An inaugural issue is more than a collection of features—it is the clearest statement of what a publication notices, values and makes visible.',
-    execution: 'We translated each story into its own visual world through cover photography, editorial direction and commercial narratives for launch partners.',
+    challenge: 'An inaugural publication needed cover and editorial photography strong enough to establish its visual identity from the first issue.',
+    insight: 'The editorial point of view also needed to support credible commercial work for brand partners.',
+    execution: 'We created inaugural cover and editorial photography alongside commercial campaign production for Puma and Nike.',
   },
   'sedza-zwau': {
-    challenge: 'Venda philosophy and contemporary African expression needed a platform that could preserve nuance while opening the work to wider audiences and formats.',
-    insight: 'Culture becomes meaningful when it is treated as living knowledge, not surface-level reference. Language, image and context had to move together.',
-    execution: 'We developed a connected narrative across photography, film, language and digital publishing, creating the foundation for exhibitions and future collaborations.',
+    challenge: 'Venda philosophy and contemporary African expression needed a multidisciplinary platform capable of holding culture with depth and context.',
+    insight: 'Photography, film, language and digital storytelling could become more powerful when treated as one connected cultural project.',
+    execution: 'We brought those disciplines together in an evolving platform rooted in Venda philosophy.',
   },
   omo: {
-    challenge: 'A live rugby activation created valuable moments at speed, but the content needed to remain useful well beyond the event itself.',
-    insight: 'Strong activation coverage does two jobs: it documents genuine participation and creates modular campaign assets for the weeks that follow.',
-    execution: 'We combined responsive event photography with social-first video, shaping the live experience into a versatile and reusable content library.',
+    challenge: 'A live activation needed premium photography and video delivered quickly enough to continue the campaign online.',
+    insight: 'Social-first storytelling can extend the value and reach of an experiential campaign beyond the event itself.',
+    execution: 'We produced fast-turnaround photography and video shaped specifically for continued social use.',
   },
   amante: {
-    challenge: 'An emerging jewellery brand needed clarity around who it was, who it served and how it should show up before scaling its communications.',
-    insight: 'A visual identity becomes more valuable when every aesthetic decision can be traced back to a clear position and audience promise.',
-    execution: 'We established the strategic foundation, voice and creative direction, then translated that thinking into a premium and repeatable campaign language.',
+    challenge: 'A new lifestyle brand needed a clear position, message and identity before it could build momentum.',
+    insight: 'A strong identity begins with a strategic foundation that gives future creative decisions a consistent direction.',
+    execution: 'We developed the foundational brand strategy and identity as a platform for future growth.',
   },
   'k-keed': {
-    challenge: 'A new body of music needed a visual identity that felt specific to the artist and remained coherent across release artwork, press and promotion.',
-    insight: 'Album imagery works hardest when it builds a recognisable world around the music rather than simply illustrating a single track.',
-    execution: 'Photography and art direction turned the themes of Bite the Bullet into a connected visual system for streaming, editorial and digital rollout.',
-  },
-  'milly-eyewear': {
-    challenge: 'The brand needed to sharpen its premium position and introduce product with a visual system capable of supporting future collections.',
-    insight: 'Eyewear is both product and point of view. The launch needed to show material detail while making the attitude of the wearer unmistakable.',
-    execution: 'We combined brand refinement, campaign imagery and launch planning into a scalable product-storytelling framework.',
+    challenge: 'Bite the Bullet needed album artwork capable of becoming the recognisable visual identity for a commercial music release.',
+    insight: 'Photography could create a coherent visual world that carried consistently from streaming platforms to press and promotion.',
+    execution: 'We developed photography-led artwork and a connected visual identity for every major release channel.',
   },
 };
 
 export const SERVICES = [
-  { no: '01', title: 'Brand Strategy', copy: 'Positioning, audience definition and a sharp strategic foundation that gives every creative decision a reason.', deliverables: ['Brand audits', 'Positioning', 'Messaging systems', 'Go-to-market'] },
-  { no: '02', title: 'Creative Direction', copy: 'A distinctive visual and verbal world, carried from the first concept through production and delivery.', deliverables: ['Campaign concepts', 'Art direction', 'Editorial direction', 'Production oversight'] },
-  { no: '03', title: 'Creative Production', copy: 'High-craft visual production built to work across every place the audience meets the brand.', deliverables: ['Content production', 'Editorial photography', 'Brand films & TVC', 'Campaign rollouts'] },
-  { no: '04', title: 'Growth Marketing', copy: 'Connected marketing systems that turn attention into measurable movement and build momentum over time.', deliverables: ['Campaign planning', 'Content systems', 'Customer journeys', 'Analytics'] },
-  { no: '05', title: 'Cultural Intelligence', copy: 'Research-led insight that helps brands participate in culture with relevance, care and a point of view.', deliverables: ['Consumer research', 'Trend mapping', 'Cultural strategy', 'Creative insight'] },
+  { no: '01', title: 'Brand Strategy', copy: 'Research and strategic clarity that establish how a brand is positioned, what it offers and who it serves.', deliverables: ['Brand audits', 'Brand positioning', 'Value proposition', 'Go-to-market strategy'] },
+  { no: '02', title: 'Creative Direction', copy: 'Intentional concepts and visual direction that turn business and brand strategy into audience connection.', deliverables: ['Campaign development', 'Art direction', 'Editorial direction', 'Production oversight'] },
+  { no: '03', title: 'Creative Production', copy: 'Ideas carried from concept through delivery across photography, film, campaigns and digital content.', deliverables: ['Photography', 'Film production', 'Campaign production', 'Brand assets'] },
+  { no: '04', title: 'Growth Marketing', copy: 'Connected campaign and marketing systems designed to create measurable brand momentum.', deliverables: ['Campaign planning', 'Digital marketing', 'Customer journeys', 'Marketing analytics'] },
+  { no: '05', title: 'Research & Insight', copy: 'Human behaviour, market context and cultural observation translated into useful creative direction.', deliverables: ['Consumer research', 'Competitor analysis', 'Journey mapping', 'Cultural observation'] },
 ] as const;
 
 export const GROWTH_STEPS = [
-  { no: '01', word: 'Understand', title: 'Listen before offering solutions', copy: 'Stakeholder conversations, audits, market research and cultural observation reveal the real problem.' },
-  { no: '02', word: 'Define', title: 'Turn research into clarity', copy: 'We define the position, audience, proposition, message and measures that will guide the work.' },
-  { no: '03', word: 'Imagine', title: 'Make strategy felt', copy: 'We develop intentional creative concepts that solve the business problem and connect emotionally.' },
-  { no: '04', word: 'Build', title: 'Protect the idea in execution', copy: 'The right specialists bring the work to life across campaigns, film, digital and brand experiences.' },
-  { no: '05', word: 'Measure', title: 'Learn from the real world', copy: 'We combine audience feedback and performance data to sharpen the next creative move.' },
+  { no: '01', word: 'Understand', title: 'Listen before offering solutions', copy: 'We immerse ourselves in the business through stakeholder conversations, brand audits, market research, consumer insights, competitor analysis and cultural observation.' },
+  { no: '02', word: 'Define', title: 'Turn research into clarity', copy: 'We define the brand positioning, customer personas, value proposition, messaging, creative direction and success metrics that guide the work.' },
+  { no: '03', word: 'Imagine', title: 'Turn strategy into creativity', copy: 'We develop intentional concepts that solve business problems while creating emotional connections with audiences.' },
+  { no: '04', word: 'Build', title: 'Protect the strategy in execution', copy: 'Working with the right specialists, we oversee production from concept through delivery across photography, film, campaigns, digital and brand assets.' },
+  { no: '05', word: 'Measure', title: 'Evaluate real-world impact', copy: 'After launch, we use qualitative feedback and measurable data to understand what worked and make future campaigns more effective.' },
 ] as const;

@@ -93,7 +93,7 @@ h1 em, h1 i, h2 i { font-family: var(--serif); font-weight: 400; }
 .hero-bottom p { max-width: 560px; margin: 0; font-size: 14px; line-height: 1.65; color: rgba(255,255,255,.78); }
 .hero-index { position: absolute; z-index: 2; bottom: 38px; left: clamp(24px, 5vw, 88px); color: rgba(255,255,255,.75); font-size: 9px; letter-spacing: .15em; writing-mode: vertical-rl; }
 
-.section-pad { padding: clamp(90px, 11vw, 175px) clamp(24px, 5vw, 88px); }
+.section-pad { padding: clamp(70px, 8vw, 20px) clamp(24px, 5vw, 88px); }
 .section-label { border-top: 1px solid var(--line); padding-top: 15px; display: flex; justify-content: space-between; font-size: 10px; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
 .section-label.light { border-color: rgba(255,255,255,.25); }
 .system-summary p { margin: 0 0 34px; font-size: 16px; line-height: 1.65; color: #626262; }
@@ -304,7 +304,7 @@ h1 em, h1 i, h2 i { font-family: var(--serif); font-weight: 400; }
   .hero-bottom { align-items: flex-start; gap: 18px; }
   .hero-bottom p { max-width: 210px; font-size: 12px; }
   .hero-index { display: none; }
-  .section-pad { padding-top: 90px; padding-bottom: 90px; }
+  .section-pad { padding-top: 70px; padding-bottom: 70px; }
   .home-case-studies-header { margin-bottom: 45px; gap: 30px; }
   .home-case-studies-header h2 { font-size: 66px; }
   .home-case-studies-grid { grid-template-columns: 1fr; gap: 24px; }
