@@ -16,6 +16,8 @@ export class CaseStudyPage {
 
   readonly project = computed(() => PROJECTS.find(project => project.slug === this.paramMap().get('slug')) ?? PROJECTS[0]);
   readonly details = computed(() => CASE_STUDY_DETAILS[this.project().slug]);
+  readonly secondaryImage = computed(() => this.project().gallery?.[0] ?? this.project().image);
+  readonly tertiaryImage = computed(() => this.project().gallery?.[1] ?? this.project().gallery?.[0] ?? this.project().image);
   readonly nextProject = computed(() => {
     const currentIndex = PROJECTS.findIndex(project => project.slug === this.project().slug);
     return PROJECTS[(currentIndex + 1) % PROJECTS.length];

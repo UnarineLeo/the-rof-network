@@ -5,10 +5,21 @@
       (mouseenter)="pauseHeroAutoplay()" (mouseleave)="resumeHeroAutoplay()" (focusin)="pauseHeroAutoplay()"
       (focusout)="resumeHeroAutoplay()" (touchstart)="onHeroTouchStart($event)" (touchend)="onHeroTouchEnd($event)">
       <div class="hero-slides">
-        @for (slide of heroSlides; track slide.image; let i = $index) {
-          <img class="hero-slide" [class.active]="i === activeHeroSlide" [src]="slide.image"
-            [alt]="i === activeHeroSlide ? slide.alt : ''" [attr.aria-hidden]="i === activeHeroSlide ? null : 'true'"
-            [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.loading]="i === 0 ? 'eager' : 'lazy'" [style.object-position]="slide.position">
+        @for (slide of heroSlides; track slide.src; let i = $index) {
+          @if (slide.kind === 'video') {
+            @if (i === activeHeroSlide) {
+              <video class="hero-slide hero-video active" [attr.aria-label]="slide.alt" [poster]="slide.poster"
+                [style.--hero-position]="slide.position" [style.--hero-mobile-position]="slide.mobilePosition"
+                autoplay muted playsinline preload="auto">
+                <source [src]="slide.src" type="video/mp4">
+              </video>
+            }
+          } @else {
+            <img class="hero-slide" [class.active]="i === activeHeroSlide" [src]="slide.src"
+              [alt]="i === activeHeroSlide ? slide.alt : ''" [attr.aria-hidden]="i === activeHeroSlide ? null : 'true'"
+              [attr.fetchpriority]="i === 0 ? 'high' : null" [attr.loading]="i === 0 ? 'eager' : 'lazy'"
+              [style.--hero-position]="slide.position" [style.--hero-mobile-position]="slide.mobilePosition">
+          }
         }
       </div>
       <figcaption aria-live="polite"><span>{{ heroSlides[activeHeroSlide].discipline }}</span><span>{{ heroSlides[activeHeroSlide].location }}</span></figcaption>
@@ -16,7 +27,7 @@
         <button type="button" (click)="previousHeroSlide()" aria-label="Previous slide">←</button>
         <span class="hero-count">0{{ activeHeroSlide + 1 }} / 0{{ heroSlides.length }}</span>
         <div class="hero-dots" aria-label="Choose slide">
-          @for (slide of heroSlides; track slide.image; let i = $index) {
+          @for (slide of heroSlides; track slide.src; let i = $index) {
             <button type="button" [class.active]="i === activeHeroSlide" (click)="showHeroSlide(i)" [attr.aria-label]="'Show slide ' + (i + 1)" [attr.aria-current]="i === activeHeroSlide ? 'true' : null"></button>
           }
         </div>
@@ -24,7 +35,7 @@
         <button class="hero-pause" type="button" (click)="toggleHeroAutoplay()" [attr.aria-label]="heroPaused ? 'Play carousel' : 'Pause carousel'">{{ heroPaused ? '▶' : 'Ⅱ' }}</button>
       </div>
     </figure>
-    <h1>We turn ideas<br>into measurable<br>brand<br class="mobile-break"> <span>momentum.</span></h1>
+    <h1>We turn ideas<br>into measurable<br>brand&nbsp;<br class="mobile-break"><span>momentum.</span></h1>
     <div class="hero-bottom"><p>The ROF Network develops brand, marketing and creative strategies across technology, FMCG, luxury, fashion, lifestyle and creative sectors.</p></div>
     <div class="hero-index">JHB · SOUTH AFRICA</div>
   </section>

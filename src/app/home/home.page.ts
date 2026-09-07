@@ -11,17 +11,20 @@ import { SiteLayoutComponent } from '../shared/site-layout/site-layout.component
   imports: [RouterLink, SiteLayoutComponent],
 })
 export class HomePage implements OnInit, OnDestroy {
-  private heroAutoplayTimer?: ReturnType<typeof setInterval>;
+  private heroAutoplayTimer?: ReturnType<typeof setTimeout>;
   private heroTouchStartX = 0;
   activeHeroSlide = 0;
   heroPaused = false;
   readonly projects = PROJECTS;
   readonly services = SERVICES;
   readonly heroSlides = [
-    { image: 'assets/img/bts_-12.webp', alt: 'Fashion campaign photographed by The ROF Network', discipline: 'Creative production', location: 'Johannesburg · 2025', position: 'center 31%' },
-    { image: 'assets/img/NUNGU DIAMONDS RINGS_-22.webp', alt: 'Diamond rings photographed for Nungu Diamonds', discipline: 'Luxury brand direction', location: 'Nungu · 2025', position: 'center' },
-    { image: 'assets/img/OMO DAY 1 - STORIES_-4.webp', alt: 'OMO live rugby activation photographed by The ROF Network', discipline: 'Campaign coverage', location: 'OMO · 2026', position: 'center' },
-    { image: 'assets/img/AMANTE COLLECTION_-195.webp', alt: 'Amante jewellery campaign portrait detail', discipline: 'Art direction', location: 'Amante · 2025', position: 'center' },
+    { kind: 'video', src: 'assets/img/milly005.mp4', poster: 'assets/img/milly002.jpg', alt: 'Milly Eyewear product launch campaign film', discipline: 'Campaign direction', location: 'Milly Eyewear · 2026', position: 'center', mobilePosition: 'center' },
+    { kind: 'image', src: 'assets/img/milly002.jpg', alt: 'Milly Eyewear product campaign photography', discipline: 'Campaign photography', location: 'Milly Eyewear · 2026', position: 'center 68%', mobilePosition: '68% 65%' },
+    { kind: 'image', src: 'assets/img/11LUTO.webp', alt: 'Lifestyle campaign produced for Luto RSA', discipline: 'Campaign production', location: 'Luto RSA · 2025–2026', position: 'center 32%', mobilePosition: '48% 28%' },
+    { kind: 'image', src: 'assets/img/Castle.webp', alt: 'Live activation coverage for Castle Double Malt', discipline: 'Social content', location: 'Castle Double Malt · 2025', position: 'center 42%', mobilePosition: 'center 42%' },
+    { kind: 'image', src: 'assets/img/CultureClub002.webp', alt: 'Editorial cover photography for Culture Club Magazine', discipline: 'Editorial photography', location: 'Culture Club Magazine · 2025', position: 'center 36%', mobilePosition: '48% 32%' },
+    { kind: 'image', src: 'assets/img/OMO DAY 1 - STORIES_-4.webp', alt: 'OMO live brand activation photographed by The ROF Network', discipline: 'Activation coverage', location: 'OMO · 2026', position: 'center 58%', mobilePosition: '35% 55%' },
+    { kind: 'video', src: 'assets/img/LUTO - FINAL COPY HD.mp4', poster: 'assets/img/11LUTO.webp', alt: 'Luto RSA lifestyle campaign film', discipline: 'Campaign film', location: 'Luto RSA · 2025–2026', position: 'center', mobilePosition: 'center' },
   ];
 
   ngOnInit() {
@@ -42,10 +45,14 @@ export class HomePage implements OnInit, OnDestroy {
   startHeroAutoplay() {
     this.pauseHeroAutoplay();
     if (this.heroPaused) return;
-    this.heroAutoplayTimer = setInterval(() => this.activeHeroSlide = (this.activeHeroSlide + 1) % this.heroSlides.length, 5500);
+    const delay = this.heroSlides[this.activeHeroSlide].kind === 'video' ? 8000 : 5500;
+    this.heroAutoplayTimer = setTimeout(() => {
+      this.activeHeroSlide = (this.activeHeroSlide + 1) % this.heroSlides.length;
+      this.startHeroAutoplay();
+    }, delay);
   }
   pauseHeroAutoplay() {
-    if (this.heroAutoplayTimer) clearInterval(this.heroAutoplayTimer);
+    if (this.heroAutoplayTimer) clearTimeout(this.heroAutoplayTimer);
     this.heroAutoplayTimer = undefined;
   }
   resumeHeroAutoplay() { if (!this.heroPaused) this.startHeroAutoplay(); }
