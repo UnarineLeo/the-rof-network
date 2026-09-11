@@ -24,14 +24,15 @@ export class HomePage implements OnInit, OnDestroy {
     { name: 'OMO', src: 'assets/logo/omo.png', slug: 'omo' },
   ];
   readonly heroSlides = [
-    { kind: 'video', src: 'assets/img/milly005.mp4', poster: 'assets/img/milly002.jpg', alt: 'Milly Eyewear product launch campaign film', discipline: 'Campaign direction', location: 'Milly Eyewear · 2026', position: 'center', mobilePosition: 'center' },
-    { kind: 'image', src: 'assets/img/milly002.jpg', alt: 'Milly Eyewear product campaign photography', discipline: 'Campaign photography', location: 'Milly Eyewear · 2026', position: 'center 68%', mobilePosition: '68% 65%' },
-    { kind: 'image', src: 'assets/img/11LUTO.webp', alt: 'Lifestyle campaign produced for Luto RSA', discipline: 'Campaign production', location: 'Luto RSA · 2025–2026', position: 'center 32%', mobilePosition: '48% 28%' },
-    { kind: 'image', src: 'assets/img/Castle.webp', alt: 'Live activation coverage for Castle Double Malt', discipline: 'Social content', location: 'Castle Double Malt · 2025', position: 'center 42%', mobilePosition: 'center 42%' },
+    { kind: 'video', src: 'assets/img/sedzazwau004-10s.mp4', poster: 'assets/img/sedzazwau002.jpg', alt: 'Sedza Zwau campaign film', discipline: 'Campaign film', location: 'Sedza Zwau · 2025–Present', position: 'center', mobilePosition: 'center' },
     { kind: 'image', src: 'assets/img/sedzazwau001.jpg', alt: 'Fine-art portrait from the Sedza Zwau cultural platform', discipline: 'Fine-art photography', location: 'Sedza Zwau · 2025–Present', position: 'center 44%', mobilePosition: '52% 44%' },
-    { kind: 'image', src: 'assets/img/CultureClub002.webp', alt: 'Editorial cover photography for Culture Club Magazine', discipline: 'Editorial photography', location: 'Culture Club Magazine · 2025', position: 'center 36%', mobilePosition: '48% 32%' },
-    { kind: 'image', src: 'assets/img/OMO DAY 1 - STORIES_-4.webp', alt: 'OMO live brand activation photographed by The ROF Network', discipline: 'Activation coverage', location: 'OMO · 2026', position: 'center 58%', mobilePosition: '35% 55%' },
-    { kind: 'video', src: 'assets/img/LUTO - FINAL COPY HD.mp4', poster: 'assets/img/11LUTO.webp', alt: 'Luto RSA lifestyle campaign film', discipline: 'Campaign film', location: 'Luto RSA · 2025–2026', position: 'center', mobilePosition: 'center' },
+    { kind: 'video', src: 'assets/img/milly005-10s.mp4', poster: 'assets/img/milly002.jpg', alt: 'Milly Eyewear product launch campaign film', discipline: 'Campaign direction', location: 'Milly Eyewear · 2026', position: 'center', mobilePosition: 'center' },
+    { kind: 'image', src: 'assets/img/milly001.jpg', alt: 'Milly Eyewear product campaign photography', discipline: 'Campaign photography', location: 'Milly Eyewear · 2026', position: 'center', mobilePosition: 'center' },
+    { kind: 'video', src: 'assets/img/castle-double-malt-10s.mp4', poster: 'assets/img/Castle001.jpg', alt: 'Castle Double Malt campaign film', discipline: 'Campaign film', location: 'Castle Double Malt · 2025', position: 'center', mobilePosition: 'center' },
+    { kind: 'image', src: 'assets/img/Castle001.jpg', alt: 'Live activation coverage for Castle Double Malt', discipline: 'Social content', location: 'Castle Double Malt · 2025', position: 'center 42%', mobilePosition: 'center 42%' },
+    { kind: 'image', src: 'assets/img/OMO DAY 1 - STORIES_-4.jpg', alt: 'OMO live brand activation photographed by The ROF Network', discipline: 'Activation coverage', location: 'OMO · 2025', position: 'center 58%', mobilePosition: '35% 55%' },
+    { kind: 'video', src: 'assets/img/luto-final-10s.mp4', poster: 'assets/img/luto002.jpg', alt: 'Luto RSA lifestyle campaign film', discipline: 'Campaign film', location: 'Luto RSA · 2025–2026', position: 'center', mobilePosition: 'center' },
+    { kind: 'image', src: 'assets/img/luto001.jpg', alt: 'Lifestyle campaign produced for Luto RSA', discipline: 'Campaign production', location: 'Luto RSA · 2025–2026', position: 'center 32%', mobilePosition: '48% 28%' },
   ];
 
   ngOnInit() {
@@ -52,7 +53,7 @@ export class HomePage implements OnInit, OnDestroy {
   startHeroAutoplay() {
     this.pauseHeroAutoplay();
     if (this.heroPaused) return;
-    const delay = this.heroSlides[this.activeHeroSlide].kind === 'video' ? 8000 : 5500;
+    const delay = 10000;
     this.heroAutoplayTimer = setTimeout(() => {
       this.activeHeroSlide = (this.activeHeroSlide + 1) % this.heroSlides.length;
       this.startHeroAutoplay();

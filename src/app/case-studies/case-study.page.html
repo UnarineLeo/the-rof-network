@@ -13,97 +13,108 @@
     </header>
 
     <section class="case-overview section-pad">
-      <div class="case-kicker">Case study / {{ project().client }}</div>
+      <div class="case-kicker">Selected client case study / {{ project().client }}</div>
       <h2>{{ project().summary }}</h2>
       <dl>
-        <div><dt>Client</dt><dd>{{ project().client }}</dd></div>
+        <div><dt>Client</dt><dd>{{ project().clientLine ?? project().client }}</dd></div>
         <div><dt>Industry</dt><dd>{{ project().industry }}</dd></div>
-        <div><dt>Period</dt><dd>{{ project().year }}</dd></div>
-        <div><dt>Our role</dt><dd>{{ project().role }}</dd></div>
+        <div><dt>Year</dt><dd>{{ project().year }}</dd></div>
+        <div><dt>Role</dt><dd>{{ project().role }}</dd></div>
       </dl>
     </section>
 
-    <aside class="case-snapshot" aria-label="Project snapshot">
-      <span>Project snapshot</span>
-      <div class="case-snapshot-grid">
-        @for (fact of details().snapshot; track fact.label) {
-          <div><small>{{ fact.label }}</small><b>{{ fact.value }}</b></div>
-        }
-      </div>
-    </aside>
-
-    <section class="case-chapter case-brief section-pad">
-      <div class="case-chapter-no">01 / The brief</div>
-      <div class="case-chapter-grid">
-        <h2>What we were<br>asked to <i>move.</i></h2>
-        <p>{{ details().brief }}</p>
-      </div>
-    </section>
-
     <section class="case-chapter case-challenge section-pad">
-      <div class="case-chapter-no">02 / The challenge</div>
-      <div class="case-challenge-grid">
-        <div>
-          <h2>The context<br>behind the <i>work.</i></h2>
-          <p>{{ details().challenge }}</p>
+      <div class="case-chapter-no">01 / Challenge</div>
+      <div class="case-source-grid">
+        <h2>The context<br>behind the <i>work.</i></h2>
+        <div class="case-body-copy">
+          @for (paragraph of details().challenge; track $index) {
+            <p>{{ paragraph }}</p>
+          }
         </div>
-        <div class="case-goals">
-          <span>Primary goals</span>
-          <ol>
-            @for (goal of details().goals; track goal) {
-              <li>{{ goal }}</li>
+      </div>
+
+      @if (details().scale?.length) {
+        <aside class="case-scale" aria-label="Project scale">
+          <span>Scale</span>
+          <dl>
+            @for (fact of details().scale; track fact.label) {
+              <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>
             }
-          </ol>
+          </dl>
+        </aside>
+      }
+    </section>
+
+    @if (secondaryImage()) {
+      <figure class="case-media case-media-wide">
+        <img [src]="secondaryImage()" [alt]="project().client + ' campaign work'" [style.object-position]="project().imagePosition" loading="lazy">
+        <figcaption><span>Campaign study</span><span>ROF / {{ project().year }}</span></figcaption>
+      </figure>
+    }
+
+    <section class="case-chapter case-approach section-pad">
+      <div class="case-chapter-no">02 / My Approach</div>
+      <div class="case-source-grid">
+        <h2>Strategy shaped<br>the <i>response.</i></h2>
+        <div class="case-body-copy">
+          @for (paragraph of details().approach; track $index) {
+            <p>{{ paragraph }}</p>
+          }
         </div>
       </div>
     </section>
-
-    <figure class="case-media case-media-wide">
-      <img [src]="secondaryImage()" [alt]="project().client + ' campaign work'" [style.object-position]="project().imagePosition" loading="lazy">
-      <figcaption><span>Campaign study</span><span>ROF / {{ project().year }}</span></figcaption>
-    </figure>
 
     <section class="case-chapter case-solution section-pad">
-      <div class="case-chapter-no">03 / The approach</div>
-      <div class="case-solution-grid">
+      <div class="case-chapter-no">03 / Solution</div>
+      <div class="case-source-grid">
+        <h2>From thinking<br>to <i>making.</i></h2>
         <div>
-          <span>How we saw it</span>
-          <h2>Strategy shaped<br>the <i>response.</i></h2>
-        </div>
-        <div class="case-long-copy">
-          <p>{{ details().approach }}</p>
-          <p>{{ details().approachDetail }}</p>
+          <div class="case-body-copy">
+            @for (paragraph of details().solution; track $index) {
+              <p>{{ paragraph }}</p>
+            }
+          </div>
+          <ol class="case-source-list">
+            @for (item of details().solutionItems; track item) {
+              <li>{{ item }}</li>
+            }
+          </ol>
+          @if (details().solutionOutro) {
+            <p class="case-solution-outro">{{ details().solutionOutro }}</p>
+          }
         </div>
       </div>
     </section>
 
-    <section class="case-execution section-pad">
-      <div class="case-chapter-no">04 / The solution</div>
-      <div class="case-execution-grid">
-        <figure><img [src]="tertiaryImage()" [alt]="project().client + ' project detail'" [style.object-position]="project().imagePosition" loading="lazy"></figure>
-        <div class="case-solution-copy">
-          <h2>From thinking<br>to <i>making.</i></h2>
-          <div class="case-long-copy">
-            <p>{{ details().solution }}</p>
-            <p>{{ details().solutionDetail }}</p>
-          </div>
-          <div class="case-deliverables">
-            <span>What we delivered</span>
-            <ul>
-              @for (deliverable of details().deliverables; track deliverable) {
-                <li>{{ deliverable }}</li>
-              }
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    @if (supportingImages().length || project().video) {
+      <section class="case-gallery" aria-label="Project media">
+        @for (image of supportingImages(); track image; let i = $index) {
+          <figure>
+            <img [src]="image" [alt]="project().client + ' project detail ' + (i + 2)" loading="lazy">
+          </figure>
+        }
+        @if (project().video; as video) {
+          <figure class="case-video">
+            <video controls playsinline preload="metadata" [poster]="video.poster" [attr.aria-label]="video.label">
+              <source [src]="video.src" type="video/mp4">
+              Your browser does not support embedded video.
+            </video>
+            <figcaption>{{ video.label }}</figcaption>
+          </figure>
+        }
+      </section>
+    }
 
     <section class="case-result section-pad">
-      <div class="case-chapter-no">05 / The results</div>
+      <div class="case-chapter-no">04 / Outcome</div>
       <div class="case-outcome-intro">
         <span>What changed</span>
-        <p>{{ details().outcome }}</p>
+        <div class="case-outcome-copy">
+          @for (paragraph of details().outcome; track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </div>
       </div>
       @if (details().metrics?.length) {
         <div class="case-metrics">
@@ -112,17 +123,31 @@
           }
         </div>
       }
-      <ul class="case-results-list">
-        @for (result of details().results; track result) {
-          <li>{{ result }}</li>
+      @if (details().results.length) {
+        <ul class="case-results-list">
+          @for (result of details().results; track result) {
+            <li>{{ result }}</li>
+          }
+        </ul>
+      }
+    </section>
+
+    <section class="case-impact section-pad">
+      <div class="case-chapter-no">05 / Business Impact</div>
+      <ul class="case-impact-list">
+        @for (impact of details().businessImpact; track impact) {
+          <li>{{ impact }}</li>
         }
       </ul>
     </section>
 
-    <section class="case-impact section-pad">
-      <div class="case-chapter-no">06 / Our impact</div>
-      <p>Creative work should move the business and the culture around it.</p>
-      <h2>{{ project().impact }}</h2>
+    <section class="case-contributions section-pad">
+      <div class="case-chapter-no">06 / Key Contributions</div>
+      <ul>
+        @for (contribution of details().contributions; track contribution) {
+          <li>{{ contribution }}</li>
+        }
+      </ul>
     </section>
 
     <a class="next-case" [routerLink]="['/case-studies', nextProject().slug]" (click)="showNextCase()">
