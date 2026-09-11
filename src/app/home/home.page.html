@@ -113,9 +113,20 @@
     <a class="home-case-all-link" routerLink="/case-studies"><span>View all case studies</span></a>
   </section>
 
-  <section class="system-teaser section-pad">
-    <div class="section-label">Our approach <span>05</span></div>
-    <div class="system-title"><div class="orbit"><span>01</span><span>03</span><span>05</span></div><h2>Creativity begins<br>with <i>understanding.</i></h2></div>
-    <div class="system-summary"><p>Research creates understanding. Strategy creates direction. Creativity creates connection. Execution creates impact.</p><a class="text-link" routerLink="/growth-system">Explore the ROF system</a></div>
+  <section class="home-clients section-pad">
+    <div class="section-label">Our clients <span>05</span></div>
+    <div class="home-clients-header">
+      <h2>Built with brands<br>that want to <i>move.</i></h2>
+      <p>Selected organisations we have partnered with across strategy, creative direction, campaigns and production.</p>
+    </div>
+    <div class="client-logo-grid" aria-label="Selected clients">
+      @for (client of clientLogos; track client.name; let i = $index) {
+        <a class="client-logo-card" [routerLink]="['/case-studies', client.slug]" [attr.aria-label]="'View the ' + client.name + ' case study'">
+          <span>0{{ i + 1 }}</span>
+          <img [src]="client.src" [alt]="client.name + ' logo'" loading="lazy">
+          <b>{{ client.name }}</b>
+        </a>
+      }
+    </div>
   </section>
 </app-site-layout>

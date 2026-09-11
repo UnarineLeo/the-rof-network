@@ -17,11 +17,18 @@ export class HomePage implements OnInit, OnDestroy {
   heroPaused = false;
   readonly projects = PROJECTS;
   readonly services = SERVICES;
+  readonly clientLogos = [
+    { name: 'Nungu Diamonds', src: 'assets/logo/nungu.png', slug: 'nungu-diamonds' },
+    { name: 'Luto RSA', src: 'assets/logo/luto_logo.webp', slug: 'luto-rsa' },
+    { name: 'Castle Double Malt', src: 'assets/logo/castle malt.jpg', slug: 'castle-double-malt' },
+    { name: 'OMO', src: 'assets/logo/omo.png', slug: 'omo' },
+  ];
   readonly heroSlides = [
     { kind: 'video', src: 'assets/img/milly005.mp4', poster: 'assets/img/milly002.jpg', alt: 'Milly Eyewear product launch campaign film', discipline: 'Campaign direction', location: 'Milly Eyewear · 2026', position: 'center', mobilePosition: 'center' },
     { kind: 'image', src: 'assets/img/milly002.jpg', alt: 'Milly Eyewear product campaign photography', discipline: 'Campaign photography', location: 'Milly Eyewear · 2026', position: 'center 68%', mobilePosition: '68% 65%' },
     { kind: 'image', src: 'assets/img/11LUTO.webp', alt: 'Lifestyle campaign produced for Luto RSA', discipline: 'Campaign production', location: 'Luto RSA · 2025–2026', position: 'center 32%', mobilePosition: '48% 28%' },
     { kind: 'image', src: 'assets/img/Castle.webp', alt: 'Live activation coverage for Castle Double Malt', discipline: 'Social content', location: 'Castle Double Malt · 2025', position: 'center 42%', mobilePosition: 'center 42%' },
+    { kind: 'image', src: 'assets/img/sedzazwau001.jpg', alt: 'Fine-art portrait from the Sedza Zwau cultural platform', discipline: 'Fine-art photography', location: 'Sedza Zwau · 2025–Present', position: 'center 44%', mobilePosition: '52% 44%' },
     { kind: 'image', src: 'assets/img/CultureClub002.webp', alt: 'Editorial cover photography for Culture Club Magazine', discipline: 'Editorial photography', location: 'Culture Club Magazine · 2025', position: 'center 36%', mobilePosition: '48% 32%' },
     { kind: 'image', src: 'assets/img/OMO DAY 1 - STORIES_-4.webp', alt: 'OMO live brand activation photographed by The ROF Network', discipline: 'Activation coverage', location: 'OMO · 2026', position: 'center 58%', mobilePosition: '35% 55%' },
     { kind: 'video', src: 'assets/img/LUTO - FINAL COPY HD.mp4', poster: 'assets/img/11LUTO.webp', alt: 'Luto RSA lifestyle campaign film', discipline: 'Campaign film', location: 'Luto RSA · 2025–2026', position: 'center', mobilePosition: 'center' },
