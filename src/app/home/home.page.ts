@@ -21,6 +21,7 @@ export class HomePage implements OnInit, OnDestroy {
     { name: 'Nungu Diamonds', src: 'assets/logo/nungu.png', slug: 'nungu-diamonds' },
     { name: 'Luto RSA', src: 'assets/logo/luto_logo.webp', slug: 'luto-rsa' },
     { name: 'Castle Double Malt', src: 'assets/logo/castle malt.jpg', slug: 'castle-double-malt' },
+    
     { name: 'OMO', src: 'assets/logo/omo.png', slug: 'omo' },
   ];
   readonly heroSlides = [
